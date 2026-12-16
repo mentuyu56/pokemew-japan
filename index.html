@@ -219,7 +219,7 @@ main{padding:16px 0 120px}
     <div class="box"><h3>Your details</h3>
       <div class="f"><label for="bName">Your name / company *</label><input id="bName" autocomplete="organization" placeholder="e.g. Alex Morgan"></div>
       <div class="f"><label for="bEmail">Email (optional)</label><input id="bEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
-      <div class="f"><label for="bPay">Preferred payment</label><select id="bPay"><option>Wise</option><option>PayPal</option><option>Not decided</option></select></div>
+      <div class="f"><label for="bPay">Preferred payment</label><select id="bPay"><option>Wise</option><option value="PayPal">PayPal (+5%)</option><option>Not decided</option></select></div>
       <div class="f"><label for="bNotes">Notes (optional)</label><textarea id="bNotes" placeholder="Courier preference, case quote, delivery details…"></textarea></div>
     </div>
     <p class="err hide" id="formErr"></p>
@@ -250,6 +250,7 @@ const CONFIG = {
   INSTAGRAM: 'pokemewjapan',
   TRADE_NAME: "Mu's shop",
   STALE_HOURS: 48,
+  PAYPAL_FEE: 0.05,    // added to products + shipping when PayPal is chosen
   SHIP_MARKUP: 0.05,   // +5% on shipping
   SHIP_ROUND: 100,     // round shipping up to ¥100
   // typical door-to-door business days after pickup, per service (official service pages)
@@ -496,7 +497,9 @@ function totals() {
   const sub = items.reduce((s, x) => s + x.q * x.p.price, 0);
   const grams = items.reduce((s, x) => s + x.q * x.p.weight, 0);
   const sh = items.length ? shipping(grams) : null;
-  return { items, sub, sh, total: sub + (sh && sh.best ? sh.best.v : 0) };
+  const base = sub + (sh && sh.best ? sh.best.v : 0);
+  const fee = $('#bPay').value === 'PayPal' ? Math.ceil(base * CONFIG.PAYPAL_FEE) : 0;
+  return { items, sub, sh, fee, total: base + fee };
 }
 function renderCart() {
   const t = totals(), n = t.items.reduce((s, x) => s + x.q, 0);
@@ -517,6 +520,7 @@ function renderCart() {
   if (!$('#bCountry').value) { rows.push(['Shipping (est.)', 'Select country']); }
   else if (!t.sh || t.sh.none) { rows.push(['Shipping (est.)', 'Quoted in reply']); note = 'No rate table for this destination — we quote shipping in our reply.'; }
   else { rows.push(['Shipping (est., ' + t.sh.best.name + (t.sh.best.days ? ', ' + t.sh.best.days[0] + '–' + t.sh.best.days[1] + ' business days' : '') + ')', yen(t.sh.best.v)]); note = 'Estimate for about ' + t.sh.kg + ' kg incl. packing, with fuel and peak-season surcharges. If your address is in a courier remote area, a remote-area fee (usually ' + yen(SUR ? SUR.remote.fromJPY : 3900) + '–' + yen(SUR ? SUR.remote.toJPY : 5070) + ') is added in our reply.'; }
+  if (t.fee) rows.push(['PayPal fee (' + Math.round(CONFIG.PAYPAL_FEE * 100) + '% of products + shipping)', stale ? 'Confirmed in reply' : yen(t.fee)]);
   const tot = stale ? 'Confirmed in reply' : yen(t.total);
   $('#sum').innerHTML = rows.map(r => '<div><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>').join('') +
     '<div class="tot"><span>Estimated total (JPY)</span><span>' + esc(tot) + '</span></div>' +
@@ -548,6 +552,7 @@ function quoteText(short) {
   L.push('');
   if (!stale) L.push('Products subtotal: ' + yen(t.sub));
   L.push('Shipping (est.): ' + (t.sh && t.sh.best ? yen(t.sh.best.v) + ' — ' + t.sh.best.name + (t.sh.best.days ? ' (' + t.sh.best.days[0] + '–' + t.sh.best.days[1] + ' business days)' : '') + ' [route ' + t.sh.best.ref + ']' : 'to be confirmed'));
+  if (t.fee && !stale) L.push('PayPal fee (' + Math.round(CONFIG.PAYPAL_FEE * 100) + '%): ' + yen(t.fee));
   if (!stale) L.push('Estimated total: ' + yen(t.total) + ' (JPY)');
   if ($('#bNotes').value.trim()) L.push('', 'Notes: ' + $('#bNotes').value.trim());
   if (priceDate) L.push('', 'Price list: ' + priceDate);
@@ -571,6 +576,7 @@ function makePdf() {
     styles: { fontSize: 9.5, cellPadding: 2 }, headStyles: { fillColor: [35, 70, 200] }, columnStyles: { 0: { cellWidth: 8 }, 3: { halign: 'right', cellWidth: 12 }, 4: { halign: 'right', cellWidth: 28 }, 5: { halign: 'right', cellWidth: 30 } }, margin: { left: M, right: M } });
   const sum = [['Products subtotal', stale ? 'To be confirmed' : Y(t.sub)],
     ['Shipping (est.)' + (t.sh && t.sh.best ? ' - ' + t.sh.best.name + (t.sh.best.days ? ' (' + t.sh.best.days[0] + '-' + t.sh.best.days[1] + ' business days)' : '') + ', ~' + t.sh.kg + ' kg, incl. fuel & peak surcharges' : ''), t.sh && t.sh.best ? Y(t.sh.best.v) : 'To be confirmed'],
+    ...(t.fee ? [['PayPal fee (' + Math.round(CONFIG.PAYPAL_FEE * 100) + '% of products + shipping)', stale ? 'To be confirmed' : Y(t.fee)]] : []),
     ['Estimated total', stale ? 'To be confirmed' : Y(t.total)]];
   doc.autoTable({ startY: doc.lastAutoTable.finalY + 3, body: sum, theme: 'plain', styles: { fontSize: 10, cellPadding: 1.4 },
     columnStyles: { 0: { halign: 'right' }, 1: { halign: 'right', cellWidth: 40, fontStyle: 'bold' } }, margin: { left: M, right: M } });
@@ -694,7 +700,7 @@ $('#navQuote').addEventListener('click', openSheet);
 $('#close').addEventListener('click', closeSheet);
 $('#scrim').addEventListener('click', closeSheet);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').classList.contains('hide')) closeSheet(); });
-['#bCountry', '#bState', '#bRegion'].forEach(s => $(s).addEventListener('change', () => { toggleRegion(); saveForm(); renderCart(); }));
+['#bCountry', '#bState', '#bRegion', '#bPay'].forEach(s => $(s).addEventListener('change', () => { toggleRegion(); saveForm(); renderCart(); }));
 ['#bName', '#bEmail', '#bPay'].forEach(s => $(s).addEventListener('change', saveForm));
 
 const pdfName = () => quoteNo + '.pdf';
