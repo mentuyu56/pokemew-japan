@@ -62,6 +62,16 @@ if (!rates) {
   try { rates = JSON.parse(await readFile(OUT, 'utf8')).rates || null; } catch {}
 }
 
+// Never replace newer prices with an older sheet (e.g. if the price list was not re-run).
+const newest = list => list.map(p => String(p.price_date || '')).sort().pop() || '';
+try {
+  const prev = JSON.parse(await readFile(OUT, 'utf8'));
+  if (newest(products) < newest(prev.products || [])) {
+    console.log('sheet prices (' + newest(products) + ') are older than data/prices.json (' + newest(prev.products) + ') — kept');
+    process.exit(0);
+  }
+} catch {}
+
 const out = { fetched: new Date().toISOString(), rates, products };
 // one product per line keeps daily git diffs readable
 const body = '{\n"fetched": ' + JSON.stringify(out.fetched) + ',\n"rates": ' + JSON.stringify(rates) +
