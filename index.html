@@ -142,7 +142,7 @@ main{padding:16px 0 120px}
     <div class="tgrid">
       <div><h3>Quotes, not checkout</h3><p>Your request is a quote, not an order. We reply with stock and the final shipping cost. Prices here are current list prices and are confirmed in our reply. A confirmed quote is valid for 48 hours.</p></div>
       <div><h3>Payment</h3><p>Payment is in Japanese yen (JPY) by Wise or PayPal, after we confirm your quote. Amounts in USD or EUR are approximate.</p></div>
-      <div><h3>Shipping</h3><p>FedEx, DHL or UPS with tracking. Choose your courier in the quote; estimates use the box weights plus packing and include fuel and peak-season surcharges. A remote-area fee applies only to remote addresses. In-stock boxes ship within 1 business day after payment.</p></div>
+      <div><h3>Shipping</h3><p>FedEx, DHL or UPS with tracking. Choose your courier in the quote and see typical delivery days; estimates use the box weights plus packing and include fuel and peak-season surcharges. A remote-area fee applies only to remote addresses. In-stock boxes ship within 1 business day after payment.</p></div>
       <div><h3>Import duties</h3><p>United States: we can ship duties prepaid (DDP) and include an estimate in our reply. Other destinations: import duties and taxes are paid by the recipient on delivery.</p></div>
       <div><h3>Condition</h3><p>All boxes are Japanese edition and factory sealed. Whether a box has shrink-wrap depends on the manufacturer.</p></div>
       <div><h3>Damage or loss</h3><p>If a box arrives damaged, send us photos when you open the parcel and we refund part of the price based on the damage. Parcels lost or stolen in transit are refunded.</p></div>
@@ -250,6 +250,11 @@ const CONFIG = {
   INSTAGRAM: 'pokemewjapan',
   TRADE_NAME: "Mu's shop",
   STALE_HOURS: 48,
+  SHIP_MARKUP: 0.05,   // +5% on shipping
+  SHIP_ROUND: 100,     // round shipping up to ¥100
+  // typical door-to-door business days after pickup, per service (official service pages)
+  TRANSIT: { 'fedex-ip': [1, 3], 'fedex-ie': [2, 5], 'fedex-icp': [2, 3], 'dhl': [1, 3], 'ups': [1, 3] },
+  TRANSIT_FAR: ['LAC', 'AFR', 'MEISA', 'ROW'],  // +1 day on the upper bound
   NEW_DAYS: 60,
   PACKING: 1.10,                // +10% packing weight
   DEFAULT_WEIGHT_G: 300,
@@ -411,7 +416,10 @@ function shipping(gramsTotal) {
   const opts = [];
   const push = (id, name, base, carrier, extra, ref) => {
     if (base == null || !(base > 0)) return;
-    opts.push({ id, name, v: Math.round(base + dem(carrier) + (extra || 0)), ref });
+    const raw = base + dem(carrier) + (extra || 0);
+    const v = Math.ceil(raw * (1 + CONFIG.SHIP_MARKUP) / CONFIG.SHIP_ROUND) * CONFIG.SHIP_ROUND;
+    const t = CONFIG.TRANSIT[id], far = CONFIG.TRANSIT_FAR.includes(reg);
+    opts.push({ id, name, v, ref, days: t ? [t[0], t[1] + (far ? 1 : 0)] : null });
   };
   const ipE = lookup(T.FX_IP_PKG, c.ip, kg), ipR = T.RIOL_IP ? lookup(T.RIOL_IP, c.ip, kg) : null;
   const rh = (SUR && SUR.riolHandling) || 0;
@@ -501,13 +509,13 @@ function renderCart() {
     : '<p class="small">Your quote is empty. Add boxes from the catalog.</p>';
   const sh = t.sh;
   $('#svcWrap').classList.toggle('hide', !(sh && sh.all && sh.all.length));
-  if (sh && sh.all) $('#svc').innerHTML = sh.all.map(o => '<label><input type="radio" name="svc" value="' + esc(o.id) + '"' + (o.id === sh.best.id ? ' checked' : '') + '><span><b>' + esc(o.name) + '</b>' + (o.id === sh.cheapest.id ? '<small>Cheapest</small>' : '') + '</span><b>' + yen(o.v) + '</b></label>').join('');
+  if (sh && sh.all) $('#svc').innerHTML = sh.all.map(o => '<label><input type="radio" name="svc" value="' + esc(o.id) + '"' + (o.id === sh.best.id ? ' checked' : '') + '><span><b>' + esc(o.name) + '</b>' + '<small>' + (o.days ? 'Approx. ' + o.days[0] + '–' + o.days[1] + ' business days' : '') + (o.id === sh.cheapest.id ? (o.days ? ' · ' : '') + 'Cheapest' : '') + '</small>' + '</span><b>' + yen(o.v) + '</b></label>').join('');
   const rows = [];
   rows.push(['Products subtotal', stale ? 'Confirmed in reply' : yen(t.sub)]);
   let note = '';
   if (!$('#bCountry').value) { rows.push(['Shipping (est.)', 'Select country']); }
   else if (!t.sh || t.sh.none) { rows.push(['Shipping (est.)', 'Quoted in reply']); note = 'No rate table for this destination — we quote shipping in our reply.'; }
-  else { rows.push(['Shipping (est., ' + t.sh.best.name + ')', yen(t.sh.best.v)]); note = 'Estimate for about ' + t.sh.kg + ' kg incl. packing, with fuel and peak-season surcharges. If your address is in a courier remote area, a remote-area fee (usually ' + yen(SUR ? SUR.remote.fromJPY : 3900) + '–' + yen(SUR ? SUR.remote.toJPY : 5070) + ') is added in our reply.'; }
+  else { rows.push(['Shipping (est., ' + t.sh.best.name + (t.sh.best.days ? ', ' + t.sh.best.days[0] + '–' + t.sh.best.days[1] + ' business days' : '') + ')', yen(t.sh.best.v)]); note = 'Estimate for about ' + t.sh.kg + ' kg incl. packing, with fuel and peak-season surcharges. If your address is in a courier remote area, a remote-area fee (usually ' + yen(SUR ? SUR.remote.fromJPY : 3900) + '–' + yen(SUR ? SUR.remote.toJPY : 5070) + ') is added in our reply.'; }
   const tot = stale ? 'Confirmed in reply' : yen(t.total);
   $('#sum').innerHTML = rows.map(r => '<div><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>').join('') +
     '<div class="tot"><span>Estimated total (JPY)</span><span>' + esc(tot) + '</span></div>' +
@@ -538,7 +546,7 @@ function quoteText(short) {
   t.items.forEach(({ p, q }, i) => L.push((i + 1) + '. ' + G[p.game].label + ' — ' + p.title + (p.set_code ? ' (' + p.set_code + ')' : '') + (p.sku ? ' [' + p.sku + ']' : '') + ' × ' + q + (stale ? '' : ' @ ' + yen(p.price) + ' = ' + yen(p.price * q))));
   L.push('');
   if (!stale) L.push('Products subtotal: ' + yen(t.sub));
-  L.push('Shipping (est.): ' + (t.sh && t.sh.best ? yen(t.sh.best.v) + ' — ' + t.sh.best.name + ' [route ' + t.sh.best.ref + ']' : 'to be confirmed'));
+  L.push('Shipping (est.): ' + (t.sh && t.sh.best ? yen(t.sh.best.v) + ' — ' + t.sh.best.name + (t.sh.best.days ? ' (' + t.sh.best.days[0] + '–' + t.sh.best.days[1] + ' business days)' : '') + ' [route ' + t.sh.best.ref + ']' : 'to be confirmed'));
   if (!stale) L.push('Estimated total: ' + yen(t.total) + ' (JPY)');
   if ($('#bNotes').value.trim()) L.push('', 'Notes: ' + $('#bNotes').value.trim());
   if (priceDate) L.push('', 'Price list: ' + priceDate);
@@ -561,7 +569,7 @@ function makePdf() {
   doc.autoTable({ startY: doc.lastAutoTable.finalY + 4, head: [['#', 'Product', 'Set', 'Qty', 'Unit price', 'Amount']], body,
     styles: { fontSize: 9.5, cellPadding: 2 }, headStyles: { fillColor: [35, 70, 200] }, columnStyles: { 0: { cellWidth: 8 }, 3: { halign: 'right', cellWidth: 12 }, 4: { halign: 'right', cellWidth: 28 }, 5: { halign: 'right', cellWidth: 30 } }, margin: { left: M, right: M } });
   const sum = [['Products subtotal', stale ? 'To be confirmed' : Y(t.sub)],
-    ['Shipping (est.)' + (t.sh && t.sh.best ? ' - ' + t.sh.best.name + ', ~' + t.sh.kg + ' kg, incl. fuel & peak surcharges' : ''), t.sh && t.sh.best ? Y(t.sh.best.v) : 'To be confirmed'],
+    ['Shipping (est.)' + (t.sh && t.sh.best ? ' - ' + t.sh.best.name + (t.sh.best.days ? ' (' + t.sh.best.days[0] + '-' + t.sh.best.days[1] + ' business days)' : '') + ', ~' + t.sh.kg + ' kg, incl. fuel & peak surcharges' : ''), t.sh && t.sh.best ? Y(t.sh.best.v) : 'To be confirmed'],
     ['Estimated total', stale ? 'To be confirmed' : Y(t.total)]];
   doc.autoTable({ startY: doc.lastAutoTable.finalY + 3, body: sum, theme: 'plain', styles: { fontSize: 10, cellPadding: 1.4 },
     columnStyles: { 0: { halign: 'right' }, 1: { halign: 'right', cellWidth: 40, fontStyle: 'bold' } }, margin: { left: M, right: M } });
@@ -570,7 +578,7 @@ function makePdf() {
   const terms = [
     notes ? 'Buyer notes: ' + notes : '',
     'Prices are current list prices in JPY' + (priceDate ? ' (price list ' + priceDate + ')' : '') + ' and are confirmed in our reply. A confirmed quote is valid for 48 hours.',
-    'Shipping is an estimate from our courier rate tables for the box weights plus packing, including fuel and peak-season surcharges. A courier remote-area fee (usually JPY 3,900-5,070) is added in our reply only if your address is in a remote area.',
+    'Shipping is an estimate from our courier rate tables for the box weights plus packing, including fuel and peak-season surcharges. Delivery days are typical business days after pickup, not guaranteed, and exclude customs delays. A courier remote-area fee (usually JPY 3,900-5,070) is added in our reply only if your address is in a remote area.',
     'Import duties: US orders can be shipped duties prepaid (DDP) with an estimate in our reply; other destinations pay duties and taxes on delivery.',
     'Payment in JPY by Wise or PayPal after confirmation. Please mention ' + quoteNo + ' in your message.'
   ].filter(Boolean);
