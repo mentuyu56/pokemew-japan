@@ -28,53 +28,54 @@ button{cursor:pointer}
 <body>
 
 <style>
-.top{border-bottom:1px solid var(--line);background:#fff}
-.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.logo{font-weight:800;font-size:18px;letter-spacing:-.01em;text-decoration:none}
-.logo span{color:var(--mute);font-weight:500;font-size:13px;margin-left:8px}
-.chat{display:flex;gap:6px;flex-wrap:wrap}
-.chat a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;background:#fff}
-.hero{background:var(--soft);border-bottom:1px solid var(--line)}
-.hero .wrap{padding-top:28px;padding-bottom:22px;display:grid;gap:14px}
-.hero h1{font-size:clamp(26px,4.2vw,40px);font-weight:800;letter-spacing:-.02em;max-width:22ch}
-.hero p{margin:0;color:var(--mute);max-width:62ch}
-.steps{display:flex;gap:8px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
-.steps li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
-.steps b{color:var(--accent);margin-right:6px}
-@media(max-width:560px){.hero .wrap{padding-top:16px;padding-bottom:14px;gap:10px}.hero h1{font-size:22px}.hero p{font-size:14px}.steps{gap:6px}.steps li{padding:5px 9px;font-size:12px}.top .wrap{min-height:52px}.chat a{min-height:36px;font-size:13px;padding:0 12px}}
+.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:25}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:58px}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:6px}
+.nav a,.nav button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+.nav i{font-style:normal;background:var(--accent);color:#fff;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;font-size:12px;padding:0 5px}
+.strip{background:#eef2ff;color:#1b2f86;font-size:13px;font-weight:600;text-align:center;padding:8px 16px}
+.head{padding-top:22px;padding-bottom:6px}
+.head h1{font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-.02em}
+.head p{margin:6px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:480px){.nav a[href="#terms"]{display:none}}
+@media(max-width:560px){.logo{font-size:16px}.nav a,.nav button{padding:0 11px;font-size:13px}.head{padding-top:16px}.head p{font-size:14px}}
 </style>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#">pokemew Japan<span>Japanese TCG boxes</span></a>
-    <nav class="chat" id="chatTop" aria-label="Contact"></nav>
+    <a class="logo" href="#">pokemew Japan</a>
+    <nav class="nav" aria-label="Main"><a href="#terms">How it works</a><span id="chatTop" class="nav"></span><button id="navQuote" type="button">Quote <i id="navN">0</i></button></nav>
   </div>
 </header>
-<section class="hero">
-  <div class="wrap">
-    <h1>Sealed Japanese booster boxes, shipped worldwide</h1>
-    <p>For collectors, shops and resellers alike — live prices in JPY from our daily price list, with shipping estimates to your country. Order from a single box.</p>
-    <ol class="steps"><li><b>1</b>Add boxes to your quote</li><li><b>2</b>Send the quote PDF by chat</li><li><b>3</b>We confirm stock, then you pay</li></ol>
-  </div>
+<div class="strip">Sealed Japanese boxes · Ships worldwide by FedEx, DHL or UPS · Prices in JPY · From 1 box</div>
+<section class="head wrap">
+  <h1>Products</h1>
+  <p>Japanese edition booster boxes and special sets for collectors, shops and resellers. Prices update daily.</p>
 </section>
 
 <style>
-.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
-.bar .wrap{display:grid;gap:10px;padding-top:10px;padding-bottom:10px}
+.panel{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px;display:grid;gap:12px;margin-top:14px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.sbox{position:relative}
+.sbox svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.search{width:100%;min-height:48px;border:1px solid #cfd4dc;border-radius:10px;padding:0 14px 0 44px;background:#fff;font-size:16px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.search{flex:1 1 240px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--soft);font-size:16px}
-.sel{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff;font-size:15px}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-.chips button{flex:none;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14px;white-space:nowrap}
-.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.chips em{font-style:normal;opacity:.55;margin-left:4px;font-weight:500}
-.meta{font-size:13px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap}
-.notice{background:#fff7e0;color:var(--warn);padding:10px 16px;font-size:14px;font-weight:600}
+.sel{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff;font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #d6dae1;background:#fff;font-weight:600;font-size:14px;white-space:nowrap}
+.chips button[aria-pressed=true]{background:#eef2ff;border-color:var(--accent);color:var(--accent)}
+.chips em{font-style:normal;opacity:.6;margin-left:6px;font-weight:500}
+.meta{font-size:13px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.notice{background:#fff7e0;color:var(--warn);padding:10px 14px;border-radius:10px;font-size:14px;font-weight:600}
 </style>
-<div class="bar">
-  <div id="staleNote" class="notice hide"></div>
-  <div class="wrap">
-    <div class="row">
-      <input id="q" class="search" type="search" placeholder="Search name or set code (e.g. SV9a, OP12, 151)" aria-label="Search products" autocomplete="off">
+<div class="wrap">
+  <div class="panel">
+    <div id="staleNote" class="notice hide"></div>
+    <div class="sbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" class="search" type="search" placeholder="Search name or set code (e.g. SV9a, OP12, 151)" aria-label="Search products" autocomplete="off"></div>
+    <div class="chips" id="chips" role="toolbar" aria-label="Filter by game"></div>
+    <div class="row" style="justify-content:space-between">
+      <span class="meta" style="display:block"><span id="count">Loading the live price list…</span> <span id="updated"></span></span>
+      <span class="row">
       <select id="sort" class="sel" aria-label="Sort">
         <option value="new">Newest release</option>
         <option value="old">Oldest release</option>
@@ -86,37 +87,35 @@ button{cursor:pointer}
         <option value="USD">≈ USD</option>
         <option value="EUR">≈ EUR</option>
         <option value="">JPY only</option>
-      </select>
+      </select></span>
     </div>
-    <div class="chips" id="chips" role="toolbar" aria-label="Filter by game"></div>
-    <div class="meta"><span id="count">Loading the live price list…</span><span id="updated"></span></div>
   </div>
 </div>
 
 <style>
-main{padding:18px 0 120px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px}
-@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.body{padding:10px!important}.price b{font-size:18px!important}.name{font-size:14px!important}}
-.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
-.pic{aspect-ratio:1/1;display:grid;place-items:center;position:relative;background:#fff;border-bottom:1px solid var(--line);overflow:hidden}
-.pic img{width:100%;height:100%;object-fit:contain;padding:8px}
+main{padding:16px 0 120px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:10px!important}.price{font-size:20px!important}.name{font-size:15px!important}}
+.card{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px}
+.pic{aspect-ratio:1/1;display:grid;place-items:center;position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:contain;padding:6px}
 .ph{width:100%;height:100%;display:grid;place-items:center;background:var(--soft);text-align:center;padding:10px}
-.ph b{display:block;font-size:clamp(22px,3.4vw,30px);font-weight:800;letter-spacing:-.01em}
+.ph b{display:block;font-size:clamp(22px,3.4vw,30px);font-weight:800}
 .ph small{display:block;color:var(--mute);font-size:12px;margin-top:6px}
-.tag{position:absolute;top:8px;left:8px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+.badge{position:absolute;right:6px;bottom:6px;background:rgba(22,24,29,.85);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+.tag{position:absolute;top:6px;left:6px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
 .tag.pre{background:var(--ink)}
-.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
-.game{font-size:12px;font-weight:600;color:var(--mute)}
-.name{font-size:15px;font-weight:700;line-height:1.3}
-.jp{font-size:12px;color:var(--mute)}
-.info{font-size:12px;color:var(--mute)}
-.price{margin-top:auto;padding-top:8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.price b{font-size:20px;font-weight:800}
-.price span{font-size:13px;color:var(--mute)}
-.add{margin-top:10px;min-height:44px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:700;font-size:15px}
-.qty{margin-top:10px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;border:1.5px solid var(--accent);border-radius:10px;overflow:hidden}
-.qty button{min-height:40px;border:0;background:#eef2ff;font-size:20px;font-weight:700;color:var(--accent)}
-.qty output{text-align:center;font-weight:700;font-size:14px}
+.game{font-size:13px;color:var(--mute);margin-top:4px}
+.name{font-size:16px;font-weight:800;line-height:1.3}
+.jp,.info{font-size:12px;color:var(--mute)}
+.price{margin-top:auto;padding-top:6px;font-size:22px;font-weight:800}
+.price span{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.step{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:6px;margin-top:4px}
+.step button,.step input{min-height:44px;border:1px solid #cfd4dc;border-radius:8px;background:#fff;font-size:20px;text-align:center;font-weight:500}
+.step button:disabled{background:var(--soft);color:#b5bac3}
+.step input{font-size:16px;width:100%}
+.add{min-height:46px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:700;font-size:15px}
+.inq{font-size:12px;color:var(--ok);font-weight:600;text-align:center}
 .empty{padding:48px 0;text-align:center;color:var(--mute)}
 .empty button{margin-top:12px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:600}
 </style>
@@ -159,20 +158,26 @@ main{padding:18px 0 120px}
 .fab{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:10px;min-height:54px;padding:0 20px;border-radius:999px;border:0;background:var(--accent);color:#fff;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(20,30,80,.25)}
 .fab i{font-style:normal;background:#fff;color:var(--accent);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px;padding:0 6px}
 .scrim{position:fixed;inset:0;background:rgba(10,14,30,.4);z-index:40}
-.sheet{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:#fff;z-index:50;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.15)}
-.sheet header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--soft);z-index:50;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.15)}
+.sheet header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:#fff}
 .sheet h2{font-size:22px;font-weight:800}
 .x{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:20px}
-.sbody{overflow-y:auto;padding:16px;display:grid;gap:16px;align-content:start;flex:1}
-.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sbody{overflow-y:auto;padding:14px;display:grid;gap:12px;align-content:start;flex:1}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:12px}
+.box h3{font-size:16px;font-weight:800}
+.line{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:4px 12px;padding-bottom:12px;border-bottom:1px solid var(--line);align-items:start}
+.line:last-child{border-bottom:0;padding-bottom:0}
+.line .th{grid-row:span 2;width:84px;aspect-ratio:1/1;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;display:grid;place-items:center}
+.line .th img{width:100%;height:100%;object-fit:contain;padding:3px}
+.line .th .ph b{font-size:15px}.line .th .ph small{display:none}
 .line .n{font-weight:700;font-size:15px;line-height:1.3}
 .line .s{font-size:12px;color:var(--mute)}
 .line .a{font-weight:700;text-align:right}
-.line .ctl{display:flex;gap:6px;align-items:center;grid-column:1/-1}
+.line .ctl{display:flex;gap:6px;align-items:center;grid-column:2/-1}
 .line .ctl button{min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-weight:700}
 .line .ctl output{min-width:28px;text-align:center;font-weight:700}
 .line .ctl .rm{margin-left:auto;min-width:auto;padding:0 12px;font-weight:600;font-size:14px;background:#fff}
-.sum{display:grid;gap:6px;background:var(--soft);border-radius:12px;padding:12px 14px}
+.sum{display:grid;gap:8px}
 .sum div{display:flex;justify-content:space-between;gap:10px;font-size:15px}
 .sum .tot{font-size:18px;font-weight:800;border-top:1px solid var(--line);padding-top:8px}
 .small{font-size:13px;color:var(--mute);margin:0}
@@ -192,28 +197,32 @@ main{padding:18px 0 120px}
 <aside class="sheet hide" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <header><h2 id="sheetTitle">Your quote</h2><button class="x" id="close" type="button" aria-label="Close">×</button></header>
   <div class="sbody">
-    <div id="lines"></div>
+    <div class="box"><h3>Items</h3><div id="lines"></div></div>
 
-    <div class="f"><label for="bCountry">Ship-to country *</label><select id="bCountry"></select></div>
-    <div class="f hide" id="usWrap"><label for="bState">US state *</label><select id="bState"></select></div>
-    <div class="f hide" id="cnWrap"><label for="bRegion">China region *</label><select id="bRegion"><option value="CN_SOUTH">Guangdong / Fujian (South)</option><option value="CN_REST">Other regions</option></select></div>
+    <div class="box"><h3>Shipping</h3>
+      <div class="f"><label for="bCountry">Ship-to country *</label><select id="bCountry"></select></div>
+      <div class="f hide" id="usWrap"><label for="bState">US state *</label><select id="bState"></select></div>
+      <div class="f hide" id="cnWrap"><label for="bRegion">China region *</label><select id="bRegion"><option value="CN_SOUTH">Guangdong / Fujian (South)</option><option value="CN_REST">Other regions</option></select></div>
+    </div>
 
-    <div class="sum" id="sum"></div>
-    <p class="small" id="shipNote"></p>
+    <div class="box"><div class="sum" id="sum"></div><p class="small" id="shipNote"></p></div>
 
-    <div class="f"><label for="bName">Your name / company *</label><input id="bName" autocomplete="organization" placeholder="e.g. Morgan Cards LLC"></div>
-    <div class="f"><label for="bEmail">Email (optional)</label><input id="bEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
-    <div class="f"><label for="bPay">Preferred payment</label><select id="bPay"><option>Wise</option><option>PayPal</option><option>Not decided</option></select></div>
-    <div class="f"><label for="bNotes">Notes (optional)</label><textarea id="bNotes" placeholder="Courier preference, case quote, delivery details…"></textarea></div>
+    <div class="box"><h3>Your details</h3>
+      <div class="f"><label for="bName">Your name / company *</label><input id="bName" autocomplete="organization" placeholder="e.g. Alex Morgan"></div>
+      <div class="f"><label for="bEmail">Email (optional)</label><input id="bEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div class="f"><label for="bPay">Preferred payment</label><select id="bPay"><option>Wise</option><option>PayPal</option><option>Not decided</option></select></div>
+      <div class="f"><label for="bNotes">Notes (optional)</label><textarea id="bNotes" placeholder="Courier preference, case quote, delivery details…"></textarea></div>
+    </div>
     <p class="err hide" id="formErr"></p>
 
-    <div class="send">
+    <div class="box send"><h3>Send your quote request</h3>
       <button id="share" class="pdf hide" type="button">Send quote PDF (WhatsApp, Messenger…)</button>
       <button id="dl" class="pdf" type="button">Download quote PDF</button>
       <a id="sendWa" class="wa" href="#" rel="noopener">Open WhatsApp</a>
       <a id="sendMs" class="ms" href="#" rel="noopener">Open Messenger</a>
       <a id="sendIg" class="ig" href="#" rel="noopener">Open Instagram</a>
       <button id="copy" class="cp" type="button">Copy quote as text</button>
+    </div>
     </div>
     <div class="done hide" id="done"></div>
   </div>
@@ -417,28 +426,33 @@ function renderChips() {
   const list = [{ id: 'all', label: 'All', n: products.length }].concat(GAMES.filter(g => counts[g.id]).map(g => ({ ...g, n: counts[g.id] })));
   $('#chips').innerHTML = list.map(g => '<button type="button" data-g="' + g.id + '" aria-pressed="' + (game === g.id) + '">' + esc(g.label) + '<em>' + g.n + '</em></button>').join('');
 }
+function thumb(p) {
+  return p.img ? '<img loading="lazy" referrerpolicy="no-referrer" alt="' + esc(p.title) + ' box" src="' + esc(p.img) + '" data-ph="' + esc(ph(p)) + '">' : ph(p);
+}
 function ph(p) {
   const g = G[p.game];
   return '<div class="ph"><div><b style="color:' + g.color + '">' + esc(p.set_code || g.label) + '</b><small>' + esc(g.label) + '</small></div></div>';
 }
+const pending = {};
+const qOf = p => pending[p.key] || cart[p.key] || 1;
 function pic(p) {
   const today = todayStr();
   let tag = '';
   if (p.release_date && p.release_date > today) tag = '<span class="tag pre">Pre-order</span>';
   else if (p.release_date && (new Date(today) - new Date(p.release_date)) / 864e5 <= CONFIG.NEW_DAYS) tag = '<span class="tag">New</span>';
-  const img = p.img ? '<img loading="lazy" referrerpolicy="no-referrer" alt="' + esc(p.title) + ' booster box" src="' + esc(p.img) + '" data-ph="' + esc(ph(p)) + '">' : ph(p);
-  return '<div class="pic">' + img + tag + '</div>';
+  return '<div class="pic">' + thumb(p) + tag + '<span class="badge">' + esc(p.kind === 'Sealed booster box' ? 'BOX' : 'Special') + '</span></div>';
 }
 function cardHTML(p) {
-  const q = cart[p.key] || 0;
-  const priceBlock = stale ? '<div class="price"><b>Price on request</b></div>'
-    : '<div class="price"><b>' + yen(p.price) + '</b><span>' + esc(approx(p.price)) + '</span></div>';
-  const ctl = q
-    ? '<div class="qty"><button type="button" data-dec="' + esc(p.key) + '" aria-label="One less">−</button><output>' + q + ' in quote</output><button type="button" data-inc="' + esc(p.key) + '" aria-label="One more">+</button></div>'
-    : '<button class="add" type="button" data-inc="' + esc(p.key) + '">Add to quote</button>';
-  return '<article class="card">' + pic(p) + '<div class="body"><span class="game">' + esc(G[p.game].label) + '</span><h3 class="name">' + esc(p.title) + '</h3>' +
-    '<span class="jp">' + esc(p.name_jp) + '</span><span class="info">' + esc([p.set_code, p.kind, p.release_date ? 'Released ' + p.release_date : ''].filter(Boolean).join(' · ')) + '</span>' +
-    priceBlock + ctl + '</div></article>';
+  const inq = cart[p.key] || 0, q = qOf(p), k = esc(p.key);
+  const priceBlock = stale ? '<div class="price">Price on request</div>'
+    : '<div class="price">' + yen(p.price) + '<span>' + esc(approx(p.price)) + '</span></div>';
+  return '<article class="card">' + pic(p) + '<span class="game">' + esc(G[p.game].label + (p.set_code ? ' · ' + p.set_code : '')) + '</span>' +
+    '<h3 class="name">' + esc(p.title) + '</h3><span class="jp">' + esc(p.name_jp) + '</span>' +
+    '<span class="info">' + esc(p.release_date ? 'Released ' + p.release_date : '') + '</span>' + priceBlock +
+    '<div class="step"><button type="button" data-minus="' + k + '" aria-label="One less"' + (q <= 1 ? ' disabled' : '') + '>−</button>' +
+    '<input type="number" inputmode="numeric" min="1" max="999" value="' + q + '" data-q="' + k + '" aria-label="Quantity"><button type="button" data-plus="' + k + '" aria-label="One more">+</button></div>' +
+    '<button class="add" type="button" data-add="' + k + '">' + (inq ? 'Update quote' : 'Add to quote') + '</button>' +
+    (inq ? '<span class="inq">' + inq + ' in your quote</span>' : '') + '</article>';
 }
 function render() {
   const list = visible();
@@ -458,10 +472,10 @@ function totals() {
 function renderCart() {
   const t = totals(), n = t.items.reduce((s, x) => s + x.q, 0);
   $('#fab').classList.toggle('hide', !n);
-  $('#fabN').textContent = n;
+  $('#fabN').textContent = n; $('#navN').textContent = n;
   $('#fabT').textContent = stale ? '' : yen(t.sub);
   $('#lines').innerHTML = t.items.length ? t.items.map(({ p, q }) =>
-    '<div class="line"><div><div class="n">' + esc(G[p.game].label + ' — ' + p.title) + '</div><div class="s">' + esc([p.set_code, p.name_jp].filter(Boolean).join(' · ')) + '</div></div>' +
+    '<div class="line"><div class="th">' + thumb(p) + '</div><div><div class="n">' + esc(G[p.game].label + ' — ' + p.title) + '</div><div class="s">' + esc([p.set_code, p.name_jp].filter(Boolean).join(' · ')) + '</div><div class="s">' + (stale ? '' : yen(p.price) + ' each') + '</div></div>' +
     '<div class="a">' + (stale ? '—' : yen(p.price * q)) + '</div><div class="ctl"><button type="button" data-dec="' + esc(p.key) + '" aria-label="One less">−</button><output>' + q + '</output>' +
     '<button type="button" data-inc="' + esc(p.key) + '" aria-label="One more">+</button><button type="button" class="rm" data-rm="' + esc(p.key) + '">Remove</button></div></div>').join('')
     : '<p class="small">Your quote is empty. Add boxes from the catalog.</p>';
@@ -568,7 +582,7 @@ const links = {
   ig: () => CONFIG.INSTAGRAM ? 'https://ig.me/m/' + CONFIG.INSTAGRAM : ''
 };
 function initContacts() {
-  const top = [['WhatsApp', links.wa('')], ['Messenger', links.ms()], ['Instagram', links.ig()]].filter(x => x[1]);
+  const top = [['WhatsApp', links.wa('')]].filter(x => x[1]);
   $('#chatTop').innerHTML = top.map(([n, u]) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + n + '</a>').join('');
   $('#sendWa').classList.toggle('hide', !CONFIG.WHATSAPP);
   $('#sendMs').classList.toggle('hide', !CONFIG.MESSENGER);
@@ -609,14 +623,28 @@ function setQty(k, d) {
   store.set('pj_cart_v1', cart); quoteNo = ''; render();
 }
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-inc],[data-dec],[data-rm],[data-g]');
+  const t = e.target.closest('[data-inc],[data-dec],[data-rm],[data-g],[data-plus],[data-minus],[data-add]');
   if (!t) return;
+  if (t.dataset.plus || t.dataset.minus) {
+    const k = t.dataset.plus || t.dataset.minus, p = products.find(x => x.key === k); if (!p) return;
+    pending[k] = Math.min(999, Math.max(1, qOf(p) + (t.dataset.plus ? 1 : -1)));
+    const card = t.closest('.card'); card.querySelector('[data-q]').value = pending[k]; card.querySelector('[data-minus]').disabled = pending[k] <= 1; return;
+  }
+  if (t.dataset.add) {
+    const k = t.dataset.add, p = products.find(x => x.key === k); if (!p) return;
+    cart[k] = qOf(p); delete pending[k]; store.set('pj_cart_v1', cart); quoteNo = ''; render(); return;
+  }
   if (t.dataset.inc) setQty(t.dataset.inc, 1);
   else if (t.dataset.dec) setQty(t.dataset.dec, -1);
   else if (t.dataset.rm) setQty(t.dataset.rm, -1e9);
   else if (t.dataset.g) { game = t.dataset.g; render(); }
 });
 document.addEventListener('error', e => { const im = e.target; if (im.tagName === 'IMG' && im.dataset.ph) im.outerHTML = im.dataset.ph; }, true);
+document.addEventListener('input', e => {
+  const k = e.target.dataset && e.target.dataset.q; if (!k) return;
+  const v = Math.min(999, Math.max(1, parseInt(e.target.value, 10) || 1)); pending[k] = v;
+  e.target.closest('.card').querySelector('[data-minus]').disabled = v <= 1;
+});
 let qt;
 $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { query = e.target.value; render(); }, 120); });
 $('#sort').value = sort; $('#cur').value = cur;
@@ -626,6 +654,7 @@ $('#clear').addEventListener('click', () => { query = ''; game = 'all'; $('#q').
 const openSheet = () => { $('#sheet').classList.remove('hide'); $('#scrim').classList.remove('hide'); $('#close').focus(); };
 const closeSheet = () => { $('#sheet').classList.add('hide'); $('#scrim').classList.add('hide'); $('#fab').focus(); };
 $('#fab').addEventListener('click', openSheet);
+$('#navQuote').addEventListener('click', openSheet);
 $('#close').addEventListener('click', closeSheet);
 $('#scrim').addEventListener('click', closeSheet);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').classList.contains('hide')) closeSheet(); });
