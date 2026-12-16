@@ -425,7 +425,6 @@ function shipping(gramsTotal) {
   const rh = (SUR && SUR.riolHandling) || 0;
   const eTot = ipE != null ? ipE : Infinity, rTot = ipR != null ? ipR + rh : Infinity;
   if (eTot !== Infinity || rTot !== Infinity) push('fedex-ip', 'FedEx International Priority', rTot < eTot ? ipR : ipE, 'fedex', rTot < eTot ? rh : 0, rTot < eTot ? 'J' : 'E');
-  push('fedex-ie', 'FedEx International Economy', lookup(T.FX_IE, c.ie, kg), 'fedex', 0, 'E');
   const cpE = lookup(T.FX_FICP, c.cp, kg), cpR = T.RIOL_CP ? lookup(T.RIOL_CP, c.cp, kg) : null;
   const cE = cpE != null ? cpE : Infinity, cR = cpR != null ? cpR + rh : Infinity;
   if (cE !== Infinity || cR !== Infinity) push('fedex-icp', 'FedEx International Connect Plus', cR < cE ? cpR : cpE, 'fedex', cR < cE ? rh : 0, cR < cE ? 'J' : 'E');
