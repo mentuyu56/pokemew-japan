@@ -142,7 +142,7 @@ main{padding:16px 0 120px}
     <div class="tgrid">
       <div><h3>Quotes, not checkout</h3><p>Your request is a quote, not an order. We reply with stock and the final shipping cost. Prices here are current list prices and are confirmed in our reply. A confirmed quote is valid for 48 hours.</p></div>
       <div><h3>Payment</h3><p>Payment is in Japanese yen (JPY) by Wise or PayPal, after we confirm your quote. Amounts in USD or EUR are approximate.</p></div>
-      <div><h3>Shipping</h3><p>FedEx, DHL or UPS with tracking. The estimate in your quote uses the cheapest available service for your country and the box weights plus packing. In-stock boxes ship within 1 business day after payment.</p></div>
+      <div><h3>Shipping</h3><p>FedEx, DHL or UPS with tracking. Choose your courier in the quote; estimates use the box weights plus packing and include fuel and peak-season surcharges. A remote-area fee applies only to remote addresses. In-stock boxes ship within 1 business day after payment.</p></div>
       <div><h3>Import duties</h3><p>United States: we can ship duties prepaid (DDP) and include an estimate in our reply. Other destinations: import duties and taxes are paid by the recipient on delivery.</p></div>
       <div><h3>Condition</h3><p>All boxes are Japanese edition and factory sealed. Whether a box has shrink-wrap depends on the manufacturer.</p></div>
       <div><h3>Damage or loss</h3><p>If a box arrives damaged, send us photos when you open the parcel and we refund part of the price based on the damage. Parcels lost or stolen in transit are refunded.</p></div>
@@ -188,6 +188,11 @@ main{padding:16px 0 120px}
 .f label{font-size:14px;font-weight:600}
 .f input,.f select,.f textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;font-size:16px}
 .f textarea{min-height:76px;resize:vertical}
+.svc{display:grid;gap:8px}
+.svc label{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border:1px solid #cfd4dc;border-radius:10px;padding:10px 12px;font-size:15px;cursor:pointer}
+.svc label:has(input:checked){border-color:var(--accent);background:#eef2ff}
+.svc input{width:20px;height:20px;accent-color:var(--accent)}
+.svc b{font-weight:700}.svc small{display:block;color:var(--mute);font-size:12px}
 .err{color:#b42318;font-size:13px;font-weight:600;margin:0}
 .send{display:grid;gap:8px}
 .send a,.send button{display:flex;justify-content:center;align-items:center;min-height:50px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;border:0}
@@ -206,6 +211,7 @@ main{padding:16px 0 120px}
       <div class="f"><label for="bCountry">Ship-to country *</label><select id="bCountry"></select></div>
       <div class="f hide" id="usWrap"><label for="bState">US state *</label><select id="bState"></select></div>
       <div class="f hide" id="cnWrap"><label for="bRegion">China region *</label><select id="bRegion"><option value="CN_SOUTH">Guangdong / Fujian (South)</option><option value="CN_REST">Other regions</option></select></div>
+      <div class="f hide" id="svcWrap"><span style="font-size:14px;font-weight:600">Shipping method</span><div id="svc" class="svc" role="radiogroup" aria-label="Shipping method"></div></div>
     </div>
 
     <div class="box"><div class="sum" id="sum"></div><p class="small" id="shipNote"></p></div>
@@ -307,7 +313,8 @@ const kindOf = p => p.type || (/special box|collector box|premium set|futuristic
 
 /* ---------- state ---------- */
 let products = [], rates = { ...CONFIG.FALLBACK_RATES }, stale = false, priceDate = '';
-let SHIP = null, WEIGHTS = {}, IMAGES = {};
+let SHIP = null, WEIGHTS = {}, IMAGES = {}, SUR = null;
+let shipChoice = store.get('pj_ship', '');
 let game = 'all', query = '', sort = store.get('pj_sort', 'new'), cur = store.get('pj_cur', 'USD');
 let cart = store.get('pj_cart_v1', {});
 let quoteNo = '';
@@ -379,7 +386,8 @@ function lookup(tbl, col, kg, mode) {
   if (ci < 0) return null;
   const key = cols[ci], stepMax = Math.max(...Object.keys(tbl.step).map(Number));
   const row = r => { const k = Object.keys(r).find(x => norm(x) === key); return k ? r[k] : null; };
-  if (kg <= stepMax) { const r = tbl.step[kg.toFixed(1)]; return r ? row(r) : null; }
+  if (kg <= stepMax) { const k = Object.keys(tbl.step).map(Number).sort((a, b) => a - b).find(w => w >= kg - 1e-9); const r = tbl.step[String(k)] || tbl.step[k.toFixed(1)]; return r ? row(r) : null; }
+  if (!tbl.per.length) return null;
   const per = tbl.per.filter((p, i, a) => i === 0 || p[0] > a[i - 1][0]);
   let b = null; per.forEach(p => { if (kg >= p[0]) b = p; });
   if (!b) b = per[0];
@@ -398,17 +406,26 @@ function countryRec() {
 function shipping(gramsTotal) {
   const c = countryRec(); if (!c) return null;
   const kg = Math.max(0.5, Math.ceil(gramsTotal * CONFIG.PACKING / 500) / 2);
-  const T = SHIP.tables, opts = [];
-  const push = (name, v) => { if (v != null && v > 0) opts.push({ name, v: Math.round(v) }); };
-  push('FedEx International Priority', lookup(T.FX_IP_PKG, c.ip, kg));
-  push('FedEx International Economy', lookup(T.FX_IE, c.ie, kg));
-  push('FedEx International Connect Plus', lookup(T.FX_FICP, c.cp, kg));
-  push('DHL Express', lookup(T.DHL, c.dhl ? 'Zone ' + c.dhl : '', kg, 'dhl'));
-  if (c.ap) push('UPS Express Saver', lookup(T.UPS_AP, c.ap, kg));
-  else if (c.ups) push('UPS Express Saver', lookup(T.UPS_ES, String(c.ups), kg));
+  const T = SHIP.tables, reg = (SUR && SUR.region[c.c]) || 'ROW';
+  const dem = carrier => (SUR && SUR.demand[carrier] && SUR.demand[carrier][reg] || 0) * kg;
+  const opts = [];
+  const push = (id, name, base, carrier, extra, ref) => {
+    if (base == null || !(base > 0)) return;
+    opts.push({ id, name, v: Math.round(base + dem(carrier) + (extra || 0)), ref });
+  };
+  const ipE = lookup(T.FX_IP_PKG, c.ip, kg), ipR = T.RIOL_IP ? lookup(T.RIOL_IP, c.ip, kg) : null;
+  const rh = (SUR && SUR.riolHandling) || 0;
+  const eTot = ipE != null ? ipE : Infinity, rTot = ipR != null ? ipR + rh : Infinity;
+  if (eTot !== Infinity || rTot !== Infinity) push('fedex-ip', 'FedEx International Priority', rTot < eTot ? ipR : ipE, 'fedex', rTot < eTot ? rh : 0, rTot < eTot ? 'J' : 'E');
+  push('fedex-ie', 'FedEx International Economy', lookup(T.FX_IE, c.ie, kg), 'fedex', 0, 'E');
+  push('fedex-icp', 'FedEx International Connect Plus', lookup(T.FX_FICP, c.cp, kg), 'fedex', 0, 'E');
+  push('dhl', 'DHL Express Worldwide', lookup(T.DHL, c.dhl ? 'Zone ' + c.dhl : '', kg, 'dhl'), 'dhl', 0, 'E');
+  if (c.ap) push('ups', 'UPS Worldwide Express Saver', lookup(T.UPS_AP, c.ap, kg), 'ups', 0, 'E');
+  else if (c.ups) push('ups', 'UPS Worldwide Express Saver', lookup(T.UPS_ES, String(c.ups), kg), 'ups', 0, 'E');
   if (!opts.length) return { kg, none: true };
   opts.sort((a, b) => a.v - b.v);
-  return { kg, best: opts[0], all: opts };
+  const best = opts.find(o => o.id === shipChoice) || opts[0];
+  return { kg, best, all: opts, cheapest: opts[0] };
 }
 
 /* ---------- render ---------- */
@@ -482,12 +499,15 @@ function renderCart() {
     '<div class="a">' + (stale ? '—' : yen(p.price * q)) + '</div><div class="ctl"><button type="button" data-dec="' + esc(p.key) + '" aria-label="One less">−</button><output>' + q + '</output>' +
     '<button type="button" data-inc="' + esc(p.key) + '" aria-label="One more">+</button><button type="button" class="rm" data-rm="' + esc(p.key) + '">Remove</button></div></div>').join('')
     : '<p class="small">Your quote is empty. Add boxes from the catalog.</p>';
+  const sh = t.sh;
+  $('#svcWrap').classList.toggle('hide', !(sh && sh.all && sh.all.length));
+  if (sh && sh.all) $('#svc').innerHTML = sh.all.map(o => '<label><input type="radio" name="svc" value="' + esc(o.id) + '"' + (o.id === sh.best.id ? ' checked' : '') + '><span><b>' + esc(o.name) + '</b>' + (o.id === sh.cheapest.id ? '<small>Cheapest</small>' : '') + '</span><b>' + yen(o.v) + '</b></label>').join('');
   const rows = [];
   rows.push(['Products subtotal', stale ? 'Confirmed in reply' : yen(t.sub)]);
   let note = '';
   if (!$('#bCountry').value) { rows.push(['Shipping (est.)', 'Select country']); }
   else if (!t.sh || t.sh.none) { rows.push(['Shipping (est.)', 'Quoted in reply']); note = 'No rate table for this destination — we quote shipping in our reply.'; }
-  else { rows.push(['Shipping (est., ' + t.sh.best.name + ')', yen(t.sh.best.v)]); note = 'Estimate for about ' + t.sh.kg + ' kg incl. packing. Final shipping is confirmed in our reply; remote-area surcharges may apply.'; }
+  else { rows.push(['Shipping (est., ' + t.sh.best.name + ')', yen(t.sh.best.v)]); note = 'Estimate for about ' + t.sh.kg + ' kg incl. packing, with fuel and peak-season surcharges. If your address is in a courier remote area, a remote-area fee (usually ' + yen(SUR ? SUR.remote.fromJPY : 3900) + '–' + yen(SUR ? SUR.remote.toJPY : 5070) + ') is added in our reply.'; }
   const tot = stale ? 'Confirmed in reply' : yen(t.total);
   $('#sum').innerHTML = rows.map(r => '<div><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>').join('') +
     '<div class="tot"><span>Estimated total (JPY)</span><span>' + esc(tot) + '</span></div>' +
@@ -518,7 +538,7 @@ function quoteText(short) {
   t.items.forEach(({ p, q }, i) => L.push((i + 1) + '. ' + G[p.game].label + ' — ' + p.title + (p.set_code ? ' (' + p.set_code + ')' : '') + (p.sku ? ' [' + p.sku + ']' : '') + ' × ' + q + (stale ? '' : ' @ ' + yen(p.price) + ' = ' + yen(p.price * q))));
   L.push('');
   if (!stale) L.push('Products subtotal: ' + yen(t.sub));
-  L.push('Shipping (est.): ' + (t.sh && t.sh.best ? yen(t.sh.best.v) + ' — ' + t.sh.best.name : 'to be confirmed'));
+  L.push('Shipping (est.): ' + (t.sh && t.sh.best ? yen(t.sh.best.v) + ' — ' + t.sh.best.name + ' [route ' + t.sh.best.ref + ']' : 'to be confirmed'));
   if (!stale) L.push('Estimated total: ' + yen(t.total) + ' (JPY)');
   if ($('#bNotes').value.trim()) L.push('', 'Notes: ' + $('#bNotes').value.trim());
   if (priceDate) L.push('', 'Price list: ' + priceDate);
@@ -541,7 +561,7 @@ function makePdf() {
   doc.autoTable({ startY: doc.lastAutoTable.finalY + 4, head: [['#', 'Product', 'Set', 'Qty', 'Unit price', 'Amount']], body,
     styles: { fontSize: 9.5, cellPadding: 2 }, headStyles: { fillColor: [35, 70, 200] }, columnStyles: { 0: { cellWidth: 8 }, 3: { halign: 'right', cellWidth: 12 }, 4: { halign: 'right', cellWidth: 28 }, 5: { halign: 'right', cellWidth: 30 } }, margin: { left: M, right: M } });
   const sum = [['Products subtotal', stale ? 'To be confirmed' : Y(t.sub)],
-    ['Shipping (est.)' + (t.sh && t.sh.best ? ' - ' + t.sh.best.name + ', ~' + t.sh.kg + ' kg' : ''), t.sh && t.sh.best ? Y(t.sh.best.v) : 'To be confirmed'],
+    ['Shipping (est.)' + (t.sh && t.sh.best ? ' - ' + t.sh.best.name + ', ~' + t.sh.kg + ' kg, incl. fuel & peak surcharges' : ''), t.sh && t.sh.best ? Y(t.sh.best.v) : 'To be confirmed'],
     ['Estimated total', stale ? 'To be confirmed' : Y(t.total)]];
   doc.autoTable({ startY: doc.lastAutoTable.finalY + 3, body: sum, theme: 'plain', styles: { fontSize: 10, cellPadding: 1.4 },
     columnStyles: { 0: { halign: 'right' }, 1: { halign: 'right', cellWidth: 40, fontStyle: 'bold' } }, margin: { left: M, right: M } });
@@ -550,10 +570,11 @@ function makePdf() {
   const terms = [
     notes ? 'Buyer notes: ' + notes : '',
     'Prices are current list prices in JPY' + (priceDate ? ' (price list ' + priceDate + ')' : '') + ' and are confirmed in our reply. A confirmed quote is valid for 48 hours.',
-    'Shipping is an estimate from our courier rate tables for the box weights plus packing; remote-area surcharges may apply.',
+    'Shipping is an estimate from our courier rate tables for the box weights plus packing, including fuel and peak-season surcharges. A courier remote-area fee (usually JPY 3,900-5,070) is added in our reply only if your address is in a remote area.',
     'Import duties: US orders can be shipped duties prepaid (DDP) with an estimate in our reply; other destinations pay duties and taxes on delivery.',
     'Payment in JPY by Wise or PayPal after confirmation. Please mention ' + quoteNo + ' in your message.'
   ].filter(Boolean);
+  if (t.sh && t.sh.best) terms.push('Shipping route code: ' + t.sh.best.ref);
   doc.setFontSize(8.5); doc.setTextColor(70);
   terms.forEach(s => { const lines = doc.splitTextToSize(s, W - 2 * M); doc.text(lines, M, y); y += lines.length * 4 + 1.5; });
   return doc;
@@ -643,6 +664,9 @@ document.addEventListener('click', e => {
   else if (t.dataset.g) { game = t.dataset.g; render(); }
 });
 document.addEventListener('error', e => { const im = e.target; if (im.tagName === 'IMG' && im.dataset.ph) im.outerHTML = im.dataset.ph; }, true);
+document.addEventListener('change', e => {
+  if (e.target.name === 'svc') { shipChoice = e.target.value; store.set('pj_ship', shipChoice); renderCart(); }
+});
 document.addEventListener('input', e => {
   const k = e.target.dataset && e.target.dataset.q; if (!k) return;
   const v = Math.min(999, Math.max(1, parseInt(e.target.value, 10) || 1)); pending[k] = v;
@@ -697,8 +721,8 @@ $('#copy').addEventListener('click', async () => {
 
 /* ---------- boot ---------- */
 initContacts();
-Promise.all([getJSON('data/rates.json'), getJSON('data/weights.json'), getJSON('data/images.json')]).then(([r, w, im]) => {
-  SHIP = r; WEIGHTS = w || {}; IMAGES = im || {};
+Promise.all([getJSON('data/rates.json'), getJSON('data/weights.json'), getJSON('data/images.json'), getJSON('data/surcharges.json')]).then(([r, w, im, su]) => {
+  SHIP = r; WEIGHTS = w || {}; IMAGES = im || {}; SUR = su;
   initCountries();
   return Promise.all([loadFeed(), loadRates()]);
 }).then(([resp]) => {
