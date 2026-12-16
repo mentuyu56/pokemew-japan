@@ -430,7 +430,7 @@ function shipping(gramsTotal) {
   if (cE !== Infinity || cR !== Infinity) push('fedex-icp', 'FedEx International Connect Plus', cR < cE ? cpR : cpE, 'fedex', cR < cE ? rh : 0, cR < cE ? 'J' : 'E');
   push('dhl', 'DHL Express Worldwide', lookup(T.DHL, c.dhl ? 'Zone ' + c.dhl : '', kg, 'dhl'), 'dhl', 0, 'E');
   if (c.ap) push('ups', 'UPS Worldwide Express Saver', lookup(T.UPS_AP, c.ap, kg), 'ups', 0, 'E');
-  else if (c.ups) push('ups', 'UPS Worldwide Express Saver', lookup(T.UPS_ES, String(c.ups), kg), 'ups', 0, 'E');
+  else if (c.ups) push('ups', 'UPS Worldwide Express Saver', lookup(T.UPS_ES, String(c.ups), kg), 'ups', String(c.ups) === '5' ? ((SUR && SUR.upsUsFee) || 0) : 0, 'E');
   if (!opts.length) return { kg, none: true };
   opts.sort((a, b) => a.v - b.v);
   const best = opts.find(o => o.id === shipChoice) || opts[0];

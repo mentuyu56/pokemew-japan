@@ -1,6 +1,6 @@
 {
 "updated": "2026-12-16",
-"note": "Demand (peak) surcharges, JPY per chargeable kg, Japan export. FedEx: higher of Ken's sheet (混雑時割増金加算確認) and FedEx official table effective 2026-09-02. DHL: TDI table 2026-10-01..2027-02-05 (Asia origin row). UPS: surge emergency fee table B 2026-11-15..2027-02-06.",
+"note": "FedEx: demand surcharge added per kg (eLogi FedEx tables exclude it). DHL/UPS: eLogi Nov22nd tables already include fuel and peak-season (繁忙期追加金), so 0 here. UPS zone 5 (US): +390 import processing fee as shown on eLogi.",
 "region": {
 "AD": "EU",
 "AE": "MEISA",
@@ -226,36 +226,36 @@
 "ROW": 230
 },
 "dhl": {
-"NA": 270,
-"MX": 270,
-"LAC": 270,
-"EU": 230,
-"IL": 220,
-"IN": 20,
-"MEISA": 220,
-"AFR": 150,
-"AUNZ": 90,
-"CNHK": 20,
-"KRTW": 20,
-"VN": 20,
-"ASIA": 20,
-"ROW": 150
+"NA": 0,
+"MX": 0,
+"LAC": 0,
+"EU": 0,
+"IL": 0,
+"IN": 0,
+"MEISA": 0,
+"AFR": 0,
+"AUNZ": 0,
+"CNHK": 0,
+"KRTW": 0,
+"VN": 0,
+"ASIA": 0,
+"ROW": 0
 },
 "ups": {
-"NA": 261,
-"MX": 261,
-"LAC": 261,
-"EU": 184,
-"IL": 184,
-"IN": 15,
-"MEISA": 184,
-"AFR": 184,
-"AUNZ": 15,
-"CNHK": 15,
-"KRTW": 15,
-"VN": 15,
-"ASIA": 15,
-"ROW": 261
+"NA": 0,
+"MX": 0,
+"LAC": 0,
+"EU": 0,
+"IL": 0,
+"IN": 0,
+"MEISA": 0,
+"AFR": 0,
+"AUNZ": 0,
+"CNHK": 0,
+"KRTW": 0,
+"VN": 0,
+"ASIA": 0,
+"ROW": 0
 }
 },
 "riolHandling": 450,
@@ -263,5 +263,6 @@
 "note": "FedEx out-of-delivery-area (ODA) 2027 tiers: A ¥370/shipment; B max(¥3,900, ¥80/kg); C max(¥5,070, ¥110/kg). Applied only if the address is in a remote area.",
 "fromJPY": 3900,
 "toJPY": 5070
-}
+},
+"upsUsFee": 390
 }
