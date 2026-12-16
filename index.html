@@ -3,31 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>pokemew Japan — Japanese TCG Box Catalog</title>
-<meta name="description" content="Sealed Japanese trading card booster boxes — Pokémon, One Piece, Dragon Ball, Yu-Gi-Oh! and more — shipped from Japan to shops worldwide. Live prices in JPY.">
+<title>pokemew Japan — Sealed Japanese TCG Boxes, Wholesale</title>
+<meta name="description" content="Sealed Japanese trading card booster boxes — Pokémon, One Piece, Dragon Ball, Yu-Gi-Oh! and more — shipped from Japan to card shops and resellers worldwide. Live prices in JPY with shipping estimates.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/*
-  ============================================================
-  pokemew Japan catalog — single static file.
-  Products and prices load live from the Google Sheet "feed" tab
-  every time the page opens. Edit the sheet; no redeploy needed.
-  Settings you may change are in CONFIG near the end of this file.
-  ============================================================
-*/
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f2);--mute:light-dark(#62605c,#a8a6a2);
---line:light-dark(#e7e4df,#2c2b29);--soft:light-dark(#f5f3ef,#1c1b1a);--red:light-dark(#d7263d,#ff5266);
---redink:#ffffff;--ok:light-dark(#0f7b4a,#4fd08f)}
+/* pokemew Japan catalog — light theme only. Settings in CONFIG near the end. */
+:root{color-scheme:light;--bg:#ffffff;--ink:#16181d;--mute:#5f6672;--line:#e4e7ec;--soft:#f5f6f8;
+--accent:#2346c8;--accentInk:#ffffff;--ok:#127a4b;--warn:#8a5a00}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.08;margin:0;font-weight:900}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans JP",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0}
 a{color:inherit}
 button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -36,41 +28,47 @@ button{cursor:pointer}
 <body>
 
 <style>
-.top{background:var(--red);color:var(--redink)}
-.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;padding-top:28px;padding-bottom:26px}
-.brand{font-size:clamp(34px,6vw,52px);letter-spacing:-.01em}
-.brand small{display:block;font-size:15px;font-weight:700;letter-spacing:0;margin-top:10px;max-width:46ch;opacity:.95}
-.chat{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.chat a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;background:#fff;color:#141414;text-decoration:none;font-weight:700;font-size:14px}
-.top .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0 16px 18px;align-items:start}
-.steps div{font-size:14px;font-weight:700;padding-right:16px;border-top:2px solid rgba(255,255,255,.55);padding-top:10px}
-.steps b{display:block;font-size:12px;opacity:.85}
-@media(max-width:720px){.top .wrap{grid-template-columns:1fr}.chat{justify-content:flex-start}.top .steps{grid-template-columns:1fr;gap:6px}.steps div{border:0;padding:0;font-size:13px}.steps b{display:inline;margin-right:6px}}
+.top{border-bottom:1px solid var(--line);background:#fff}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.01em;text-decoration:none}
+.logo span{color:var(--mute);font-weight:500;font-size:13px;margin-left:8px}
+.chat{display:flex;gap:6px;flex-wrap:wrap}
+.chat a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;background:#fff}
+.hero{background:var(--soft);border-bottom:1px solid var(--line)}
+.hero .wrap{padding-top:28px;padding-bottom:22px;display:grid;gap:14px}
+.hero h1{font-size:clamp(26px,4.2vw,40px);font-weight:800;letter-spacing:-.02em;max-width:22ch}
+.hero p{margin:0;color:var(--mute);max-width:62ch}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
+.steps b{color:var(--accent);margin-right:6px}
+@media(max-width:560px){.hero .wrap{padding-top:16px;padding-bottom:14px;gap:10px}.hero h1{font-size:22px}.hero p{font-size:14px}.steps{gap:6px}.steps li{padding:5px 9px;font-size:12px}.top .wrap{min-height:52px}.chat a{min-height:36px;font-size:13px;padding:0 12px}}
 </style>
 <header class="top">
   <div class="wrap">
-    <h1 class="brand">pokemew Japan<small>Sealed Japanese trading card boxes, sent from Japan to card shops and resellers worldwide. Prices in JPY, updated from our live price list.</small></h1>
+    <a class="logo" href="#">pokemew Japan<span>Japanese TCG wholesale</span></a>
     <nav class="chat" id="chatTop" aria-label="Contact"></nav>
   </div>
-  <div class="steps wrap">
-    <div><b>Step 1</b>Add boxes to your quote</div>
-    <div><b>Step 2</b>Send it to us by chat — one tap</div>
-    <div><b>Step 3</b>We confirm stock and shipping, then you pay</div>
-  </div>
 </header>
+<section class="hero">
+  <div class="wrap">
+    <h1>Sealed Japanese booster boxes for shops and resellers</h1>
+    <p>Live prices in JPY from our daily price list, with shipping estimates to your country. Order from a single box.</p>
+    <ol class="steps"><li><b>1</b>Add boxes to your quote</li><li><b>2</b>Send the quote PDF by chat</li><li><b>3</b>We confirm stock, then you pay</li></ol>
+  </div>
+</section>
 
 <style>
-.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar .wrap{display:grid;gap:10px;padding-top:12px;padding-bottom:12px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.bar .wrap{display:grid;gap:10px;padding-top:10px;padding-bottom:10px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .search{flex:1 1 240px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--soft);font-size:16px}
-.sel{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);font-size:15px}
+.sel{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff;font-size:15px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-.chips button{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:14px;white-space:nowrap}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chips em{font-style:normal;opacity:.6;margin-left:4px;font-weight:500}
+.chips button{flex:none;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14px;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips em{font-style:normal;opacity:.55;margin-left:4px;font-weight:500}
 .meta{font-size:13px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap}
-.notice{background:light-dark(#fff3cd,#3a2f0b);color:var(--ink);padding:10px 16px;font-size:14px;font-weight:700}
+.notice{background:#fff7e0;color:var(--warn);padding:10px 16px;font-size:14px;font-weight:600}
 </style>
 <div class="bar">
   <div id="staleNote" class="notice hide"></div>
@@ -96,30 +94,31 @@ button{cursor:pointer}
 </div>
 
 <style>
-main{padding:20px 0 120px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
-@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.body{padding:10px}.price b{font-size:19px}.name{font-size:15px}}
-.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
-.pic{aspect-ratio:4/3;display:grid;place-items:center;position:relative;color:#fff;overflow:hidden}
-.pic img{width:100%;height:100%;object-fit:contain;background:#fff}
-.pic .code{font-size:clamp(26px,4vw,34px);font-weight:900;letter-spacing:-.01em;text-align:center;padding:0 10px;line-height:1}
-.pic .code small{display:block;font-size:12px;font-weight:700;margin-top:8px;opacity:.9;letter-spacing:0}
-.tag{position:absolute;top:10px;left:10px;background:#fff;color:#141414;font-size:12px;font-weight:900;padding:3px 9px;border-radius:999px}
-.tag.pre{background:#141414;color:#fff}
-.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
-.game{font-size:12px;font-weight:700;color:var(--red)}
-.name{font-size:16px;font-weight:900;line-height:1.25}
+main{padding:18px 0 120px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.body{padding:10px!important}.price b{font-size:18px!important}.name{font-size:14px!important}}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.pic{aspect-ratio:1/1;display:grid;place-items:center;position:relative;background:#fff;border-bottom:1px solid var(--line);overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:contain;padding:8px}
+.ph{width:100%;height:100%;display:grid;place-items:center;background:var(--soft);text-align:center;padding:10px}
+.ph b{display:block;font-size:clamp(22px,3.4vw,30px);font-weight:800;letter-spacing:-.01em}
+.ph small{display:block;color:var(--mute);font-size:12px;margin-top:6px}
+.tag{position:absolute;top:8px;left:8px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+.tag.pre{background:var(--ink)}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
+.game{font-size:12px;font-weight:600;color:var(--mute)}
+.name{font-size:15px;font-weight:700;line-height:1.3}
 .jp{font-size:12px;color:var(--mute)}
 .info{font-size:12px;color:var(--mute)}
 .price{margin-top:auto;padding-top:8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.price b{font-size:22px;font-weight:900}
+.price b{font-size:20px;font-weight:800}
 .price span{font-size:13px;color:var(--mute)}
-.add{margin-top:10px;min-height:44px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font-weight:900;font-size:15px}
-.qty{margin-top:10px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
-.qty button{min-height:40px;border:0;background:var(--soft);font-size:20px;font-weight:900}
-.qty output{text-align:center;font-weight:900}
+.add{margin-top:10px;min-height:44px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:700;font-size:15px}
+.qty{margin-top:10px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;border:1.5px solid var(--accent);border-radius:10px;overflow:hidden}
+.qty button{min-height:40px;border:0;background:#eef2ff;font-size:20px;font-weight:700;color:var(--accent)}
+.qty output{text-align:center;font-weight:700;font-size:14px}
 .empty{padding:48px 0;text-align:center;color:var(--mute)}
-.empty button{margin-top:12px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700}
+.empty button{margin-top:12px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:600}
 </style>
 <main class="wrap">
   <div class="grid" id="grid" aria-live="polite"></div>
@@ -129,20 +128,20 @@ main{padding:20px 0 120px}
 
 <style>
 .terms{background:var(--soft);border-top:1px solid var(--line);padding:40px 0 140px}
-.terms h2{font-size:clamp(26px,4vw,36px);margin-bottom:20px}
+.terms h2{font-size:clamp(22px,3vw,30px);font-weight:800;margin-bottom:20px}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px 28px}
-.tgrid h3{font-size:17px;margin-bottom:6px}
-.tgrid p{margin:0;font-size:15px;color:var(--ink)}
+.tgrid h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.tgrid p{margin:0;font-size:15px;color:#2b2f36}
 .foot{margin-top:32px;font-size:13px;color:var(--mute);display:grid;gap:4px}
 </style>
 <section class="terms" id="terms">
   <div class="wrap">
     <h2>How buying from us works</h2>
     <div class="tgrid">
-      <div><h3>Quotes, not checkout</h3><p>Your request is a quote, not an order. We reply with stock and shipping. Prices on this page are current list prices and are confirmed in our reply. A confirmed quote is valid for 48 hours.</p></div>
-      <div><h3>Payment</h3><p>Payment is in Japanese yen (JPY) by Wise or PayPal, after we confirm your quote. Amounts in USD or EUR on this page are approximate.</p></div>
-      <div><h3>Shipping</h3><p>We ship by FedEx, DHL, UPS or EMS with tracking. In-stock boxes ship within 1 business day after payment. Remote-area surcharges from the courier are added to the shipping cost.</p></div>
-      <div><h3>Import duties</h3><p>United States: we can ship duties prepaid (DDP) and include an estimate in your quote. All other destinations: import duties and taxes are paid by the recipient on delivery.</p></div>
+      <div><h3>Quotes, not checkout</h3><p>Your request is a quote, not an order. We reply with stock and the final shipping cost. Prices here are current list prices and are confirmed in our reply. A confirmed quote is valid for 48 hours.</p></div>
+      <div><h3>Payment</h3><p>Payment is in Japanese yen (JPY) by Wise or PayPal, after we confirm your quote. Amounts in USD or EUR are approximate.</p></div>
+      <div><h3>Shipping</h3><p>FedEx, DHL or UPS with tracking. The estimate in your quote uses the cheapest available service for your country and the box weights plus packing. In-stock boxes ship within 1 business day after payment.</p></div>
+      <div><h3>Import duties</h3><p>United States: we can ship duties prepaid (DDP) and include an estimate in our reply. Other destinations: import duties and taxes are paid by the recipient on delivery.</p></div>
       <div><h3>Condition</h3><p>All boxes are Japanese edition and factory sealed. Whether a box has shrink-wrap depends on the manufacturer.</p></div>
       <div><h3>Damage or loss</h3><p>If a box arrives damaged, send us photos when you open the parcel and we refund part of the price based on the damage. Parcels lost or stolen in transit are refunded.</p></div>
       <div><h3>Order size</h3><p>No minimum — you can order a single box. Case (carton) prices differ from box prices, so ask us for a case quote.</p></div>
@@ -150,41 +149,43 @@ main{padding:20px 0 120px}
     </div>
     <div class="foot">
       <span id="rateNote"></span>
-      <span>Questions? Message us with your quote number.</span>
+      <span>Product images are for identification only and belong to their respective owners.</span>
       <span>© pokemew Japan</span>
     </div>
   </div>
 </section>
 
 <style>
-.fab{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:900;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
-.fab i{font-style:normal;background:#fff;color:var(--red);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px;padding:0 6px}
-.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40}
-.sheet{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--bg);z-index:50;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.2)}
-.sheet header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
-.sheet h2{font-size:24px}
-.x{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:20px}
-.sbody{overflow-y:auto;padding:16px;display:grid;gap:18px;align-content:start;flex:1}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:10px;min-height:54px;padding:0 20px;border-radius:999px;border:0;background:var(--accent);color:#fff;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(20,30,80,.25)}
+.fab i{font-style:normal;background:#fff;color:var(--accent);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px;padding:0 6px}
+.scrim{position:fixed;inset:0;background:rgba(10,14,30,.4);z-index:40}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:#fff;z-index:50;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.15)}
+.sheet header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sheet h2{font-size:22px;font-weight:800}
+.x{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:20px}
+.sbody{overflow-y:auto;padding:16px;display:grid;gap:16px;align-content:start;flex:1}
 .line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.line .n{font-weight:900;font-size:15px;line-height:1.3}
+.line .n{font-weight:700;font-size:15px;line-height:1.3}
 .line .s{font-size:12px;color:var(--mute)}
-.line .a{font-weight:900;text-align:right}
+.line .a{font-weight:700;text-align:right}
 .line .ctl{display:flex;gap:6px;align-items:center;grid-column:1/-1}
-.line .ctl button{min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-weight:900}
-.line .ctl output{min-width:28px;text-align:center;font-weight:900}
-.line .ctl .rm{margin-left:auto;min-width:auto;padding:0 12px;font-weight:700;font-size:14px;background:var(--bg)}
-.sum{display:flex;justify-content:space-between;font-size:18px;font-weight:900}
+.line .ctl button{min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-weight:700}
+.line .ctl output{min-width:28px;text-align:center;font-weight:700}
+.line .ctl .rm{margin-left:auto;min-width:auto;padding:0 12px;font-weight:600;font-size:14px;background:#fff}
+.sum{display:grid;gap:6px;background:var(--soft);border-radius:12px;padding:12px 14px}
+.sum div{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.sum .tot{font-size:18px;font-weight:800;border-top:1px solid var(--line);padding-top:8px}
 .small{font-size:13px;color:var(--mute);margin:0}
 .f{display:grid;gap:6px}
-.f label{font-size:14px;font-weight:700}
-.f input,.f select,.f textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--soft);font-size:16px}
+.f label{font-size:14px;font-weight:600}
+.f input,.f select,.f textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;font-size:16px}
 .f textarea{min-height:76px;resize:vertical}
-.err{color:var(--red);font-size:13px;font-weight:700;margin:0}
+.err{color:#b42318;font-size:13px;font-weight:600;margin:0}
 .send{display:grid;gap:8px}
-.send a,.send button{display:flex;justify-content:center;align-items:center;min-height:50px;border-radius:12px;font-weight:900;font-size:16px;text-decoration:none;border:0}
-.wa{background:#1fa855;color:#fff}.ms{background:#0a7cff;color:#fff}.ig{background:#c13584;color:#fff}.cp{background:var(--soft);border:1px solid var(--line)!important}
-.done{background:light-dark(#e6f6ee,#0f2a1d);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:14px}
-.preview{width:100%;min-height:160px;font:13px/1.45 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--soft)}
+.send a,.send button{display:flex;justify-content:center;align-items:center;min-height:50px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;border:0}
+.pdf{background:var(--accent);color:#fff}
+.wa{background:#1fa855;color:#fff}.ms{background:#0a7cff;color:#fff}.ig{background:#c13584;color:#fff}.cp{background:#fff;border:1px solid var(--line)!important}
+.done{background:#e8f5ee;color:#0b4f31;border-radius:12px;padding:12px 14px;font-size:14px}
 </style>
 <button class="fab hide" id="fab" type="button" aria-label="Open your quote">Your quote <i id="fabN">0</i><span id="fabT"></span></button>
 <div class="scrim hide" id="scrim"></div>
@@ -192,64 +193,75 @@ main{padding:20px 0 120px}
   <header><h2 id="sheetTitle">Your quote</h2><button class="x" id="close" type="button" aria-label="Close">×</button></header>
   <div class="sbody">
     <div id="lines"></div>
-    <div class="sum"><span>Products subtotal</span><span id="sub"></span></div>
-    <p class="small" id="subApprox"></p>
-    <p class="small">Shipping and any import duties are confirmed in our reply.</p>
+
+    <div class="f"><label for="bCountry">Ship-to country *</label><select id="bCountry"></select></div>
+    <div class="f hide" id="usWrap"><label for="bState">US state *</label><select id="bState"></select></div>
+    <div class="f hide" id="cnWrap"><label for="bRegion">China region *</label><select id="bRegion"><option value="CN_SOUTH">Guangdong / Fujian (South)</option><option value="CN_REST">Other regions</option></select></div>
+
+    <div class="sum" id="sum"></div>
+    <p class="small" id="shipNote"></p>
 
     <div class="f"><label for="bName">Your name / company *</label><input id="bName" autocomplete="organization" placeholder="e.g. Morgan Cards LLC"></div>
-    <div class="f"><label for="bCountry">Ship-to country *</label><select id="bCountry"></select></div>
     <div class="f"><label for="bEmail">Email (optional)</label><input id="bEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
     <div class="f"><label for="bPay">Preferred payment</label><select id="bPay"><option>Wise</option><option>PayPal</option><option>Not decided</option></select></div>
-    <div class="f"><label for="bNotes">Notes (optional)</label><textarea id="bNotes" placeholder="Courier preference, case quote, delivery address details…"></textarea></div>
+    <div class="f"><label for="bNotes">Notes (optional)</label><textarea id="bNotes" placeholder="Courier preference, case quote, delivery details…"></textarea></div>
     <p class="err hide" id="formErr"></p>
 
     <div class="send">
-      <a id="sendWa" class="wa" href="#" rel="noopener">Send on WhatsApp</a>
-      <a id="sendMs" class="ms" href="#" rel="noopener">Copy & open Messenger</a>
-      <a id="sendIg" class="ig" href="#" rel="noopener">Copy & open Instagram</a>
-      <button id="copy" class="cp" type="button">Copy quote text</button>
+      <button id="share" class="pdf hide" type="button">Send quote PDF (WhatsApp, Messenger…)</button>
+      <button id="dl" class="pdf" type="button">Download quote PDF</button>
+      <a id="sendWa" class="wa" href="#" rel="noopener">Open WhatsApp</a>
+      <a id="sendMs" class="ms" href="#" rel="noopener">Open Messenger</a>
+      <a id="sendIg" class="ig" href="#" rel="noopener">Open Instagram</a>
+      <button id="copy" class="cp" type="button">Copy quote as text</button>
     </div>
     <div class="done hide" id="done"></div>
-    <textarea class="preview hide" id="preview" readonly aria-label="Quote text"></textarea>
   </div>
 </aside>
 
+<script src="vendor/jspdf.umd.min.js" defer></script>
+<script src="vendor/jspdf.plugin.autotable.min.js" defer></script>
 <script>
-{
+document.addEventListener('DOMContentLoaded', () => {
 /* ======================= CONFIG — edit here ======================= */
 const CONFIG = {
   SHEET_ID: '1RkjIXd0L5U9zi92-0d8B8uVUkQABr-nyjMG32QpI5Vg', // public feed (auto-linked to the price list)
-  SHEET_TAB: '',                // '' = first tab
-  WHATSAPP: '',                 // international number, digits only, e.g. '819012345678'. Empty = button hidden
-  MESSENGER: '986871844504869', // Facebook Page username or ID for m.me links
-  INSTAGRAM: 'pokemewjapan',    // Instagram username for ig.me links
+  SHEET_TAB: '',
+  WHATSAPP: '',                 // international number, digits only, e.g. '819012345678'. Empty = hidden
+  MESSENGER: '986871844504869', // Facebook Page username or ID
+  INSTAGRAM: 'pokemewjapan',
   TRADE_NAME: "Mu's shop",
-  STALE_HOURS: 48,              // prices hide this long after the end of the newest price_date (JST)
-  NEW_DAYS: 60,                 // "New" badge for releases within this many days
-  FALLBACK_RATES: { USD: 161.4, EUR: 174.1, date: '2026-12-15' } // JPY per 1 unit
+  STALE_HOURS: 48,
+  NEW_DAYS: 60,
+  PACKING: 1.10,                // +10% packing weight
+  DEFAULT_WEIGHT_G: 300,
+  FALLBACK_RATES: { USD: 161.4, EUR: 174.1, date: '2026-12-15' }
 };
+const US_WEST = ['AZ','CA','ID','NV','OR','UT','WA'];
+const US_STATES = 'AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|PR Puerto Rico|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming'.split('|').map(s => [s.slice(0, 2), s.slice(3)]);
 /* ================================================================== */
 
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const yen = n => '¥' + Math.round(n).toLocaleString('en-US');
-const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+const pad = n => String(n).padStart(2, '0');
+const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
 
-/* ---------- games: colour + detection ---------- */
+/* ---------- games ---------- */
 const GAMES = [
-  { id: 'pokemon', label: 'Pokémon', color: '#e3350d' },
+  { id: 'pokemon', label: 'Pokémon', color: '#c0392b' },
   { id: 'onepiece', label: 'One Piece', color: '#1d4e9e' },
-  { id: 'dragonball', label: 'Dragon Ball', color: '#f08300' },
+  { id: 'dragonball', label: 'Dragon Ball', color: '#d35400' },
   { id: 'yugioh', label: 'Yu-Gi-Oh!', color: '#6a3fa0' },
   { id: 'lorcana', label: 'Disney Lorcana', color: '#2b2b6e' },
   { id: 'gundam', label: 'Gundam', color: '#3c5a73' },
-  { id: 'duelmasters', label: 'Duel Masters', color: '#b4122d' },
-  { id: 'hololive', label: 'hololive OCG', color: '#1fa3d6' },
-  { id: 'unionarena', label: 'Union Arena', color: '#c2185b' },
+  { id: 'duelmasters', label: 'Duel Masters', color: '#a0122d' },
+  { id: 'hololive', label: 'hololive OCG', color: '#1589b8' },
+  { id: 'unionarena', label: 'Union Arena', color: '#ad1457' },
   { id: 'other', label: 'Other', color: '#4a4a4a' }
 ];
 const G = Object.fromEntries(GAMES.map(g => [g.id, g]));
@@ -279,23 +291,20 @@ function cleanName(p) {
   if (c) n = n.replace(new RegExp('\\s*\\(?' + c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\)?\\s*$', 'i'), '').trim();
   return n.replace(/\bPokemon\b/g, 'Pokémon') || c;
 }
-function kindOf(p) {
-  if (p.type) return p.type;
-  return /special box|collector box|premium set|futuristic box/i.test(p.name_en || '') ? 'Sealed special set' : 'Sealed booster box';
-}
+const kindOf = p => p.type || (/special box|collector box|premium set|futuristic box/i.test(p.name_en || '') ? 'Sealed special set' : 'Sealed booster box');
 
 /* ---------- state ---------- */
 let products = [], rates = { ...CONFIG.FALLBACK_RATES }, stale = false, priceDate = '';
+let SHIP = null, WEIGHTS = {}, IMAGES = {};
 let game = 'all', query = '', sort = store.get('pj_sort', 'new'), cur = store.get('pj_cur', 'USD');
 let cart = store.get('pj_cart_v1', {});
 let quoteNo = '';
 
-/* ---------- feed (Google Visualization JSONP, no CORS needed) ---------- */
+/* ---------- data ---------- */
 function loadFeed() {
   return new Promise((resolve, reject) => {
     if (window.PJ_TEST_FEED) return resolve(window.PJ_TEST_FEED);
-    const cb = '__pjFeed' + Date.now();
-    const s = document.createElement('script');
+    const cb = '__pjFeed' + Date.now(), s = document.createElement('script');
     const timer = setTimeout(() => { cleanup(); reject(new Error('timeout')); }, 15000);
     function cleanup() { clearTimeout(timer); delete window[cb]; s.remove(); }
     window[cb] = resp => { cleanup(); resp && resp.status !== 'error' ? resolve(resp) : reject(new Error('feed error')); };
@@ -307,14 +316,15 @@ function loadFeed() {
     document.head.appendChild(s);
   });
 }
+const getJSON = u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
 function cellVal(c) {
   if (!c || c.v == null) return '';
   const v = c.v;
   if (typeof v === 'string') {
     const m = v.match(/^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+))?/);
     if (m) {
-      const d = m[1] + '-' + String(+m[2] + 1).padStart(2, '0') + '-' + String(m[3]).padStart(2, '0');
-      return m[4] != null ? d + ' ' + String(m[4]).padStart(2, '0') + ':' + String(m[5]).padStart(2, '0') : d;
+      const d = m[1] + '-' + pad(+m[2] + 1) + '-' + pad(m[3]);
+      return m[4] != null ? d + ' ' + pad(m[4]) + ':' + pad(m[5]) : d;
     }
     return v.trim();
   }
@@ -323,23 +333,18 @@ function cellVal(c) {
 function parseFeed(resp) {
   const cols = resp.table.cols.map(c => (c.label || c.id || '').trim().toLowerCase());
   return resp.table.rows.map(r => {
-    const o = {};
-    cols.forEach((k, i) => { o[k] = cellVal(r.c[i]); });
-    return o;
+    const o = {}; cols.forEach((k, i) => { o[k] = cellVal(r.c[i]); }); return o;
   }).filter(o => (o.name_en || o.name_jp) && Number(o.price_jpy) > 0).map((o, i) => {
     o.price = Number(o.price_jpy);
     o.release_date = String(o.release_date || '').slice(0, 10);
     if (!/^(19[89]|20)\d\d-/.test(o.release_date)) o.release_date = '';
     o.key = String(o.sku || '').trim() || ((o.set_code || '') + '|' + (o.name_en || o.name_jp));
-    o.game = detectGame(o);
-    o.title = cleanName(o);
-    o.kind = kindOf(o);
-    o.i = i;
+    o.game = detectGame(o); o.title = cleanName(o); o.kind = kindOf(o); o.i = i;
+    o.img = IMAGES[o.name_en] || IMAGES[o.sku] || (/^https:\/\//.test(o.image_url || '') ? o.image_url : '');
+    o.weight = +WEIGHTS[o.name_en] || CONFIG.DEFAULT_WEIGHT_G;
     return o;
   });
 }
-
-/* ---------- rates (approximate only) ---------- */
 function loadRates() {
   return fetch('https://open.er-api.com/v6/latest/JPY').then(r => r.json()).then(j => {
     if (j && j.rates && j.rates.USD && j.rates.EUR) {
@@ -350,9 +355,49 @@ function loadRates() {
 }
 const approx = n => {
   if (!cur || !rates[cur]) return '';
-  const v = n / rates[cur];
-  return '≈ ' + (cur === 'USD' ? 'US$' : '€') + Math.round(v).toLocaleString('en-US');
+  return '≈ ' + (cur === 'USD' ? 'US$' : '€') + Math.round(n / rates[cur]).toLocaleString('en-US');
 };
+
+/* ---------- shipping (eLogi tables) ---------- */
+const norm = s => String(s || '').replace(/\s+/g, '');
+function lookup(tbl, col, kg, mode) {
+  if (!tbl || col == null || col === '') return null;
+  col = norm(col);
+  const cols = tbl.cols.map(norm), ci = cols.indexOf(col);
+  if (ci < 0) return null;
+  const key = cols[ci], stepMax = Math.max(...Object.keys(tbl.step).map(Number));
+  const row = r => { const k = Object.keys(r).find(x => norm(x) === key); return k ? r[k] : null; };
+  if (kg <= stepMax) { const r = tbl.step[kg.toFixed(1)]; return r ? row(r) : null; }
+  const per = tbl.per.filter((p, i, a) => i === 0 || p[0] > a[i - 1][0]);
+  let b = null; per.forEach(p => { if (kg >= p[0]) b = p; });
+  if (!b) b = per[0];
+  const rate = b ? row(b[1]) : null;
+  if (rate == null) return null;
+  if (mode === 'dhl') { const base = tbl.step[stepMax.toFixed(1)]; return base ? row(base) + rate * (kg - stepMax) : null; }
+  return rate * kg;
+}
+function countryRec() {
+  if (!SHIP) return null;
+  let key = $('#bCountry').value;
+  if (key === 'US') key = US_WEST.includes($('#bState').value) ? 'US_WEST' : 'US_EAST';
+  if (key === 'CN') key = $('#bRegion').value;
+  return SHIP.countries.find(c => c.k === key) || null;
+}
+function shipping(gramsTotal) {
+  const c = countryRec(); if (!c) return null;
+  const kg = Math.max(0.5, Math.ceil(gramsTotal * CONFIG.PACKING / 500) / 2);
+  const T = SHIP.tables, opts = [];
+  const push = (name, v) => { if (v != null && v > 0) opts.push({ name, v: Math.round(v) }); };
+  push('FedEx International Priority', lookup(T.FX_IP_PKG, c.ip, kg));
+  push('FedEx International Economy', lookup(T.FX_IE, c.ie, kg));
+  push('FedEx International Connect Plus', lookup(T.FX_FICP, c.cp, kg));
+  push('DHL Express', lookup(T.DHL, c.dhl ? 'Zone ' + c.dhl : '', kg, 'dhl'));
+  if (c.ap) push('UPS Express Saver', lookup(T.UPS_AP, c.ap, kg));
+  else if (c.ups) push('UPS Express Saver', lookup(T.UPS_ES, String(c.ups), kg));
+  if (!opts.length) return { kg, none: true };
+  opts.sort((a, b) => a.v - b.v);
+  return { kg, best: opts[0], all: opts };
+}
 
 /* ---------- render ---------- */
 function visible() {
@@ -363,32 +408,30 @@ function visible() {
   const by = {
     new: (a, b) => d(b).localeCompare(d(a)) || a.i - b.i,
     old: (a, b) => (a.release_date || '9999').localeCompare(b.release_date || '9999') || a.i - b.i,
-    hi: (a, b) => b.price - a.price,
-    lo: (a, b) => a.price - b.price,
-    az: (a, b) => a.title.localeCompare(b.title)
+    hi: (a, b) => b.price - a.price, lo: (a, b) => a.price - b.price, az: (a, b) => a.title.localeCompare(b.title)
   }[sort];
   return list.sort(by);
 }
 function renderChips() {
-  const counts = {};
-  products.forEach(p => counts[p.game] = (counts[p.game] || 0) + 1);
+  const counts = {}; products.forEach(p => counts[p.game] = (counts[p.game] || 0) + 1);
   const list = [{ id: 'all', label: 'All', n: products.length }].concat(GAMES.filter(g => counts[g.id]).map(g => ({ ...g, n: counts[g.id] })));
   $('#chips').innerHTML = list.map(g => '<button type="button" data-g="' + g.id + '" aria-pressed="' + (game === g.id) + '">' + esc(g.label) + '<em>' + g.n + '</em></button>').join('');
 }
-function pic(p) {
+function ph(p) {
   const g = G[p.game];
-  const ph = '<div class="code">' + esc(p.set_code || g.label) + '<small>' + esc(g.label) + '</small></div>';
-  const img = /^https:\/\//.test(p.image_url || '') ? '<img loading="lazy" referrerpolicy="no-referrer" alt="' + esc(p.title) + ' box" src="' + esc(p.image_url) + '" data-ph="' + esc(ph) + '">' : '';
+  return '<div class="ph"><div><b style="color:' + g.color + '">' + esc(p.set_code || g.label) + '</b><small>' + esc(g.label) + '</small></div></div>';
+}
+function pic(p) {
   const today = todayStr();
   let tag = '';
   if (p.release_date && p.release_date > today) tag = '<span class="tag pre">Pre-order</span>';
   else if (p.release_date && (new Date(today) - new Date(p.release_date)) / 864e5 <= CONFIG.NEW_DAYS) tag = '<span class="tag">New</span>';
-  return '<div class="pic" style="background:' + g.color + '">' + (img || ph) + tag + '</div>';
+  const img = p.img ? '<img loading="lazy" referrerpolicy="no-referrer" alt="' + esc(p.title) + ' booster box" src="' + esc(p.img) + '" data-ph="' + esc(ph(p)) + '">' : ph(p);
+  return '<div class="pic">' + img + tag + '</div>';
 }
 function cardHTML(p) {
   const q = cart[p.key] || 0;
-  const priceBlock = stale
-    ? '<div class="price"><b>Price on request</b></div>'
+  const priceBlock = stale ? '<div class="price"><b>Price on request</b></div>'
     : '<div class="price"><b>' + yen(p.price) + '</b><span>' + esc(approx(p.price)) + '</span></div>';
   const ctl = q
     ? '<div class="qty"><button type="button" data-dec="' + esc(p.key) + '" aria-label="One less">−</button><output>' + q + ' in quote</output><button type="button" data-inc="' + esc(p.key) + '" aria-label="One more">+</button></div>'
@@ -402,75 +445,123 @@ function render() {
   $('#grid').innerHTML = list.map(cardHTML).join('');
   $('#empty').classList.toggle('hide', !!list.length || !products.length);
   $('#count').textContent = 'Showing ' + list.length + ' of ' + products.length + ' boxes';
-  renderChips();
-  renderCart();
+  renderChips(); renderCart();
 }
-function cartItems() { return products.filter(p => cart[p.key] > 0).map(p => ({ p, q: cart[p.key] })); }
-function renderCart() {
+const cartItems = () => products.filter(p => cart[p.key] > 0).map(p => ({ p, q: cart[p.key] }));
+function totals() {
   const items = cartItems();
-  const n = items.reduce((s, x) => s + x.q, 0), sub = items.reduce((s, x) => s + x.q * x.p.price, 0);
+  const sub = items.reduce((s, x) => s + x.q * x.p.price, 0);
+  const grams = items.reduce((s, x) => s + x.q * x.p.weight, 0);
+  const sh = items.length ? shipping(grams) : null;
+  return { items, sub, sh, total: sub + (sh && sh.best ? sh.best.v : 0) };
+}
+function renderCart() {
+  const t = totals(), n = t.items.reduce((s, x) => s + x.q, 0);
   $('#fab').classList.toggle('hide', !n);
   $('#fabN').textContent = n;
-  $('#fabT').textContent = stale ? '' : yen(sub);
-  $('#lines').innerHTML = items.length ? items.map(({ p, q }) =>
+  $('#fabT').textContent = stale ? '' : yen(t.sub);
+  $('#lines').innerHTML = t.items.length ? t.items.map(({ p, q }) =>
     '<div class="line"><div><div class="n">' + esc(G[p.game].label + ' — ' + p.title) + '</div><div class="s">' + esc([p.set_code, p.name_jp].filter(Boolean).join(' · ')) + '</div></div>' +
     '<div class="a">' + (stale ? '—' : yen(p.price * q)) + '</div><div class="ctl"><button type="button" data-dec="' + esc(p.key) + '" aria-label="One less">−</button><output>' + q + '</output>' +
     '<button type="button" data-inc="' + esc(p.key) + '" aria-label="One more">+</button><button type="button" class="rm" data-rm="' + esc(p.key) + '">Remove</button></div></div>').join('')
     : '<p class="small">Your quote is empty. Add boxes from the catalog.</p>';
-  $('#sub').textContent = stale ? 'Confirmed in reply' : yen(sub);
-  $('#subApprox').textContent = stale ? '' : approx(sub) ? approx(sub) + ' (approximate; you pay in JPY)' : '';
+  const rows = [];
+  rows.push(['Products subtotal', stale ? 'Confirmed in reply' : yen(t.sub)]);
+  let note = '';
+  if (!$('#bCountry').value) { rows.push(['Shipping (est.)', 'Select country']); }
+  else if (!t.sh || t.sh.none) { rows.push(['Shipping (est.)', 'Quoted in reply']); note = 'No rate table for this destination — we quote shipping in our reply.'; }
+  else { rows.push(['Shipping (est., ' + t.sh.best.name + ')', yen(t.sh.best.v)]); note = 'Estimate for about ' + t.sh.kg + ' kg incl. packing. Final shipping is confirmed in our reply; remote-area surcharges may apply.'; }
+  const tot = stale ? 'Confirmed in reply' : yen(t.total);
+  $('#sum').innerHTML = rows.map(r => '<div><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>').join('') +
+    '<div class="tot"><span>Estimated total (JPY)</span><span>' + esc(tot) + '</span></div>' +
+    (stale || !approx(t.total) ? '' : '<div class="small" style="justify-content:flex-end">' + esc(approx(t.total)) + ' — you pay in JPY</div>');
+  $('#shipNote').textContent = note;
 }
 
-/* ---------- quote text ---------- */
+/* ---------- quote ---------- */
 function newQuoteNo() {
-  const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let r = ''; for (let i = 0; i < 4; i++) r += a[Math.floor(Math.random() * a.length)];
+  const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let r = '';
+  for (let i = 0; i < 4; i++) r += a[Math.floor(Math.random() * a.length)];
   return 'PJ-' + todayStr().replace(/-/g, '') + '-' + r;
 }
-function quoteText() {
-  const items = cartItems();
-  const sub = items.reduce((s, x) => s + x.q * x.p.price, 0);
-  const L = [];
+function countryLabel() {
+  const sel = $('#bCountry'); let s = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
+  if (sel.value === 'US' && $('#bState').value) s += ' — ' + $('#bState').options[$('#bState').selectedIndex].text;
+  if (sel.value === 'CN') s += ' — ' + $('#bRegion').options[$('#bRegion').selectedIndex].text;
+  return s;
+}
+function quoteText(short) {
+  const t = totals(), L = [];
   L.push('pokemew Japan — Quote request ' + quoteNo);
+  if (short) { L.push('Hi! I would like a quote — the PDF is attached.', 'Buyer: ' + $('#bName').value.trim(), 'Ship to: ' + countryLabel(), 'Estimated total: ' + (stale ? 'to be confirmed' : yen(t.total) + ' (JPY)')); return L.join('\n'); }
   L.push('(Quote request only — not an order or invoice.)', '');
-  L.push('Buyer: ' + $('#bName').value.trim());
-  L.push('Ship to: ' + $('#bCountry').value);
+  L.push('Buyer: ' + $('#bName').value.trim(), 'Ship to: ' + countryLabel());
   if ($('#bEmail').value.trim()) L.push('Email: ' + $('#bEmail').value.trim());
   L.push('Preferred payment: ' + $('#bPay').value, '', 'Items:');
-  items.forEach(({ p, q }, i) => {
-    L.push((i + 1) + '. ' + G[p.game].label + ' — ' + p.title + (p.set_code ? ' (' + p.set_code + ')' : '') + (p.sku ? ' [' + p.sku + ']' : '') +
-      ' × ' + q + (stale ? '' : ' @ ' + yen(p.price) + ' = ' + yen(p.price * q)));
-  });
+  t.items.forEach(({ p, q }, i) => L.push((i + 1) + '. ' + G[p.game].label + ' — ' + p.title + (p.set_code ? ' (' + p.set_code + ')' : '') + (p.sku ? ' [' + p.sku + ']' : '') + ' × ' + q + (stale ? '' : ' @ ' + yen(p.price) + ' = ' + yen(p.price * q))));
   L.push('');
-  if (!stale) L.push('Products subtotal: ' + yen(sub) + ' (JPY, list price — to be confirmed)');
-  L.push('Shipping & duties: to be confirmed in your reply');
+  if (!stale) L.push('Products subtotal: ' + yen(t.sub));
+  L.push('Shipping (est.): ' + (t.sh && t.sh.best ? yen(t.sh.best.v) + ' — ' + t.sh.best.name : 'to be confirmed'));
+  if (!stale) L.push('Estimated total: ' + yen(t.total) + ' (JPY)');
   if ($('#bNotes').value.trim()) L.push('', 'Notes: ' + $('#bNotes').value.trim());
   if (priceDate) L.push('', 'Price list: ' + priceDate);
   return L.join('\n');
 }
+function makePdf() {
+  const J = window.jspdf && window.jspdf.jsPDF; if (!J) return null;
+  const doc = new J({ unit: 'mm', format: 'a4' }), t = totals(), W = 210, M = 16;
+  const asc = s => String(s || '').replace(/[—–]/g, '-').normalize('NFKD').replace(/[^\x20-\x7E]/g, '').trim(); // PDF core fonts are Latin-only
+  const Y = v => 'JPY ' + Math.round(v).toLocaleString('en-US');
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(18); doc.text('QUOTE REQUEST', M, 22);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(90);
+  doc.text('Not an order or invoice. We confirm stock and shipping before payment.', M, 28);
+  doc.setTextColor(20); doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.text('pokemew Japan', W - M, 22, { align: 'right' });
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.text('Invoices issued as ' + asc(CONFIG.TRADE_NAME) + ', Japan', W - M, 27, { align: 'right' });
+  const info = [['Quote No.', quoteNo], ['Date', todayStr()], ['Buyer', asc($('#bName').value)], ['Ship to', asc(countryLabel())],
+    ['Email', asc($('#bEmail').value) || '-'], ['Preferred payment', $('#bPay').value]];
+  doc.autoTable({ startY: 34, body: info, theme: 'plain', styles: { fontSize: 10, cellPadding: 1.2 }, columnStyles: { 0: { fontStyle: 'bold', cellWidth: 38 } }, margin: { left: M, right: M } });
+  const body = t.items.map(({ p, q }, i) => [i + 1, asc(G[p.game].label + ' - ' + p.title), p.set_code || '', q, stale ? '-' : Y(p.price), stale ? '-' : Y(p.price * q)]);
+  doc.autoTable({ startY: doc.lastAutoTable.finalY + 4, head: [['#', 'Product', 'Set', 'Qty', 'Unit price', 'Amount']], body,
+    styles: { fontSize: 9.5, cellPadding: 2 }, headStyles: { fillColor: [35, 70, 200] }, columnStyles: { 0: { cellWidth: 8 }, 3: { halign: 'right', cellWidth: 12 }, 4: { halign: 'right', cellWidth: 28 }, 5: { halign: 'right', cellWidth: 30 } }, margin: { left: M, right: M } });
+  const sum = [['Products subtotal', stale ? 'To be confirmed' : Y(t.sub)],
+    ['Shipping (est.)' + (t.sh && t.sh.best ? ' - ' + t.sh.best.name + ', ~' + t.sh.kg + ' kg' : ''), t.sh && t.sh.best ? Y(t.sh.best.v) : 'To be confirmed'],
+    ['Estimated total', stale ? 'To be confirmed' : Y(t.total)]];
+  doc.autoTable({ startY: doc.lastAutoTable.finalY + 3, body: sum, theme: 'plain', styles: { fontSize: 10, cellPadding: 1.4 },
+    columnStyles: { 0: { halign: 'right' }, 1: { halign: 'right', cellWidth: 40, fontStyle: 'bold' } }, margin: { left: M, right: M } });
+  let y = doc.lastAutoTable.finalY + 8;
+  const notes = asc($('#bNotes').value);
+  const terms = [
+    notes ? 'Buyer notes: ' + notes : '',
+    'Prices are current list prices in JPY' + (priceDate ? ' (price list ' + priceDate + ')' : '') + ' and are confirmed in our reply. A confirmed quote is valid for 48 hours.',
+    'Shipping is an estimate from our courier rate tables for the box weights plus packing; remote-area surcharges may apply.',
+    'Import duties: US orders can be shipped duties prepaid (DDP) with an estimate in our reply; other destinations pay duties and taxes on delivery.',
+    'Payment in JPY by Wise or PayPal after confirmation. Please mention ' + quoteNo + ' in your message.'
+  ].filter(Boolean);
+  doc.setFontSize(8.5); doc.setTextColor(70);
+  terms.forEach(s => { const lines = doc.splitTextToSize(s, W - 2 * M); doc.text(lines, M, y); y += lines.length * 4 + 1.5; });
+  return doc;
+}
 function validate() {
   const errs = [];
   if (!cartItems().length) errs.push('Add at least one box.');
-  if (!$('#bName').value.trim()) errs.push('Enter your name or company.');
   if (!$('#bCountry').value) errs.push('Choose your ship-to country.');
+  if ($('#bCountry').value === 'US' && !$('#bState').value) errs.push('Choose your US state.');
+  if (!$('#bName').value.trim()) errs.push('Enter your name or company.');
   const e = $('#bEmail').value.trim();
   if (e && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) errs.push('Check your email address.');
   $('#formErr').textContent = errs.join(' ');
   $('#formErr').classList.toggle('hide', !errs.length);
   return !errs.length;
 }
-function saveForm() { store.set('pj_buyer', { n: $('#bName').value, c: $('#bCountry').value, e: $('#bEmail').value, p: $('#bPay').value }); }
-async function copyText(t) {
-  try { await navigator.clipboard.writeText(t); return true; } catch { return false; }
-}
-function showPreview(t, msg) {
-  $('#preview').value = t;
-  $('#preview').classList.remove('hide');
-  $('#done').textContent = msg;
-  $('#done').classList.remove('hide');
+function saveForm() { store.set('pj_buyer', { n: $('#bName').value, c: $('#bCountry').value, s: $('#bState').value, r: $('#bRegion').value, e: $('#bEmail').value, p: $('#bPay').value }); }
+async function copyText(t) { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } }
+const say = m => { $('#done').textContent = m; $('#done').classList.remove('hide'); };
+function prepare(e) {
+  if (!validate()) { if (e) e.preventDefault(); return false; }
+  saveForm(); if (!quoteNo) quoteNo = newQuoteNo(); return true;
 }
 
-/* ---------- contact links ---------- */
+/* ---------- contact ---------- */
 const links = {
   wa: t => CONFIG.WHATSAPP ? 'https://wa.me/' + CONFIG.WHATSAPP + (t ? '?text=' + encodeURIComponent(t) : '') : '',
   ms: () => CONFIG.MESSENGER ? 'https://m.me/' + CONFIG.MESSENGER : '',
@@ -484,32 +575,38 @@ function initContacts() {
   $('#sendIg').classList.toggle('hide', !CONFIG.INSTAGRAM);
   $('#sendMs').href = links.ms(); $('#sendIg').href = links.ig();
   document.querySelectorAll('.trade').forEach(el => el.textContent = CONFIG.TRADE_NAME);
+  try { const probe = new File([''], 'q.pdf', { type: 'application/pdf' }); if (navigator.canShare && navigator.canShare({ files: [probe] })) $('#share').classList.remove('hide'); } catch {}
 }
 
 /* ---------- countries ---------- */
-const POPULAR = ['United States', 'United Kingdom', 'Germany', 'France', 'Italy', 'Spain', 'Netherlands', 'Canada', 'Australia', 'Singapore', 'Hong Kong', 'Taiwan', 'South Korea', 'Thailand', 'Malaysia', 'Philippines', 'United Arab Emirates'];
+const POPULAR = ['US', 'GB', 'DE', 'FR', 'IT', 'ES', 'NL', 'CA', 'AU', 'SG', 'HK', 'TW', 'KR', 'TH', 'MY', 'PH', 'AE'];
 function initCountries() {
-  let all = [];
-  try {
-    const dn = new Intl.DisplayNames(['en'], { type: 'region' });
-    const codes = 'AD AE AR AT AU BE BG BH BR BN CA CH CL CN CO CY CZ DE DK EE EG ES FI FR GB GR HK HR HU ID IE IL IN IS IT JO KW KZ LT LU LV MA MO MT MX MY NL NO NZ OM PE PH PK PL PT QA RO RS SA SE SG SI SK TH TR TW UA US UY VN ZA'.split(' ');
-    all = codes.map(c => dn.of(c)).map(n => n === 'Hong Kong SAR China' ? 'Hong Kong' : n === 'Macao SAR China' ? 'Macao' : n);
-  } catch { all = POPULAR.slice(); }
-  all = [...new Set(all)].sort((a, b) => a.localeCompare(b));
-  const opt = n => '<option>' + esc(n) + '</option>';
-  $('#bCountry').innerHTML = '<option value="">Select country</option><optgroup label="Popular">' + POPULAR.map(opt).join('') +
-    '</optgroup><optgroup label="All countries">' + all.map(opt).join('') + '</optgroup>';
+  const seen = {}, list = [];
+  (SHIP ? SHIP.countries : []).forEach(c => {
+    if (seen[c.c]) return; seen[c.c] = 1;
+    let name = c.c === 'US' ? 'United States' : c.c === 'CN' ? 'China' : c.en.replace(/\s*\(.*?\)\s*/g, ' ').trim();
+    if (!/^[\x20-\x7E]+$/.test(name)) { try { name = new Intl.DisplayNames(['en'], { type: 'region' }).of(c.c) || name; } catch {} }
+    list.push({ c: c.c, name });
+  });
+  list.sort((a, b) => a.name.localeCompare(b.name));
+  const opt = x => '<option value="' + esc(x.c) + '">' + esc(x.name) + '</option>';
+  const pop = POPULAR.map(c => list.find(x => x.c === c)).filter(Boolean);
+  $('#bCountry').innerHTML = '<option value="">Select country</option><optgroup label="Popular">' + pop.map(opt).join('') + '</optgroup><optgroup label="All countries">' + list.map(opt).join('') + '</optgroup>';
+  $('#bState').innerHTML = '<option value="">Select state</option>' + US_STATES.map(([c, n]) => '<option value="' + c + '">' + n + '</option>').join('');
   const b = store.get('pj_buyer', null);
-  if (b) { $('#bName').value = b.n || ''; $('#bCountry').value = b.c || ''; $('#bEmail').value = b.e || ''; $('#bPay').value = b.p || 'Wise'; }
+  if (b) { $('#bName').value = b.n || ''; $('#bCountry').value = b.c || ''; $('#bState').value = b.s || ''; $('#bRegion').value = b.r || 'CN_SOUTH'; $('#bEmail').value = b.e || ''; $('#bPay').value = b.p || 'Wise'; }
+  toggleRegion();
+}
+function toggleRegion() {
+  $('#usWrap').classList.toggle('hide', $('#bCountry').value !== 'US');
+  $('#cnWrap').classList.toggle('hide', $('#bCountry').value !== 'CN');
 }
 
 /* ---------- events ---------- */
 function setQty(k, d) {
   const n = Math.max(0, (cart[k] || 0) + d);
   if (n) cart[k] = n; else delete cart[k];
-  store.set('pj_cart_v1', cart);
-  quoteNo = '';
-  render();
+  store.set('pj_cart_v1', cart); quoteNo = ''; render();
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-inc],[data-dec],[data-rm],[data-g]');
@@ -519,81 +616,77 @@ document.addEventListener('click', e => {
   else if (t.dataset.rm) setQty(t.dataset.rm, -1e9);
   else if (t.dataset.g) { game = t.dataset.g; render(); }
 });
+document.addEventListener('error', e => { const im = e.target; if (im.tagName === 'IMG' && im.dataset.ph) im.outerHTML = im.dataset.ph; }, true);
 let qt;
 $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { query = e.target.value; render(); }, 120); });
 $('#sort').value = sort; $('#cur').value = cur;
 $('#sort').addEventListener('change', e => { sort = e.target.value; store.set('pj_sort', sort); render(); });
 $('#cur').addEventListener('change', e => { cur = e.target.value; store.set('pj_cur', cur); render(); });
 $('#clear').addEventListener('click', () => { query = ''; game = 'all'; $('#q').value = ''; render(); });
-function openSheet() { $('#sheet').classList.remove('hide'); $('#scrim').classList.remove('hide'); $('#close').focus(); }
-function closeSheet() { $('#sheet').classList.add('hide'); $('#scrim').classList.add('hide'); $('#fab').focus(); }
+const openSheet = () => { $('#sheet').classList.remove('hide'); $('#scrim').classList.remove('hide'); $('#close').focus(); };
+const closeSheet = () => { $('#sheet').classList.add('hide'); $('#scrim').classList.add('hide'); $('#fab').focus(); };
 $('#fab').addEventListener('click', openSheet);
 $('#close').addEventListener('click', closeSheet);
 $('#scrim').addEventListener('click', closeSheet);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').classList.contains('hide')) closeSheet(); });
-['#bName', '#bCountry', '#bEmail', '#bPay'].forEach(s => $(s).addEventListener('change', saveForm));
+['#bCountry', '#bState', '#bRegion'].forEach(s => $(s).addEventListener('change', () => { toggleRegion(); saveForm(); renderCart(); }));
+['#bName', '#bEmail', '#bPay'].forEach(s => $(s).addEventListener('change', saveForm));
 
-function prepare(e) {
-  if (!validate()) { e.preventDefault(); return null; }
-  saveForm();
-  if (!quoteNo) quoteNo = newQuoteNo();
-  return quoteText();
-}
+const pdfName = () => quoteNo + '.pdf';
+$('#share').addEventListener('click', async () => {
+  if (!prepare()) return;
+  const doc = makePdf(); if (!doc) { say('PDF is still loading — please try again in a moment.'); return; }
+  const file = new File([doc.output('blob')], pdfName(), { type: 'application/pdf' });
+  try { await navigator.share({ files: [file], title: 'Quote request ' + quoteNo, text: quoteText(true) }); say('Quote ' + quoteNo + ' shared. We will reply with stock and final shipping.'); }
+  catch (err) { if (err && err.name !== 'AbortError') say('Sharing was not available — use "Download quote PDF" and attach it in the chat.'); }
+});
+$('#dl').addEventListener('click', () => {
+  if (!prepare()) return;
+  const doc = makePdf(); if (!doc) { say('PDF is still loading — please try again in a moment.'); return; }
+  doc.save(pdfName());
+  say('Saved ' + pdfName() + '. Open WhatsApp, Messenger or Instagram below and attach the PDF.');
+});
 $('#sendWa').addEventListener('click', e => {
-  const t = prepare(e); if (!t) return;
-  e.currentTarget.href = links.wa(t);
-  e.currentTarget.target = '_blank';
-  showPreview(t, 'WhatsApp opens with your quote ' + quoteNo + ' filled in — press send there.');
+  if (!prepare(e)) return;
+  e.currentTarget.href = links.wa(quoteText(true)); e.currentTarget.target = '_blank';
+  say('WhatsApp opens with a short message for ' + quoteNo + '. Attach the quote PDF and send.');
 });
 ['#sendMs', '#sendIg'].forEach(id => $(id).addEventListener('click', async e => {
-  const t = prepare(e); if (!t) return;
-  const a = e.currentTarget;
-  a.target = '_blank';
-  const ok = await copyText(t);
-  showPreview(t, ok
-    ? 'Quote ' + quoteNo + ' copied. In the chat that opens, paste it (long-press → Paste) and send.'
-    : 'Copy the text below, then paste it into the chat and send. Quote ' + quoteNo + '.');
+  if (!prepare(e)) return;
+  e.currentTarget.target = '_blank';
+  const ok = await copyText(quoteText(true));
+  say((ok ? 'Message copied. ' : '') + 'In the chat, paste it and attach the quote PDF (' + quoteNo + ').');
 }));
-$('#copy').addEventListener('click', async e => {
-  const t = prepare(e); if (!t) return;
-  const ok = await copyText(t);
-  showPreview(t, ok ? 'Quote ' + quoteNo + ' copied. Send it to us in any chat.' : 'Select the text below and copy it.');
-  if (!ok) $('#preview').select();
+$('#copy').addEventListener('click', async () => {
+  if (!prepare()) return;
+  const ok = await copyText(quoteText(false));
+  say(ok ? 'Quote ' + quoteNo + ' copied as text. Paste it into any chat.' : 'Copy was blocked by your browser — please use the PDF.');
 });
-
-document.addEventListener('error', e => {
-  const im = e.target;
-  if (im.tagName === 'IMG' && im.dataset.ph) im.outerHTML = im.dataset.ph;
-}, true);
 
 /* ---------- boot ---------- */
 initContacts();
-initCountries();
-Promise.all([loadFeed(), loadRates()]).then(([resp]) => {
+Promise.all([getJSON('data/rates.json'), getJSON('data/weights.json'), getJSON('data/images.json')]).then(([r, w, im]) => {
+  SHIP = r; WEIGHTS = w || {}; IMAGES = im || {};
+  initCountries();
+  return Promise.all([loadFeed(), loadRates()]);
+}).then(([resp]) => {
   products = parseFeed(resp);
   const dates = products.map(p => String(p.price_date || '')).filter(Boolean).sort();
   priceDate = dates.length ? dates[dates.length - 1] : '';
   if (priceDate) {
-    const d = String(priceDate).trim();
+    const d = priceDate.trim();
     const at = /^\d{4}-\d{2}-\d{2}$/.test(d) ? new Date(d + 'T23:59:59+09:00') : new Date(d.replace(' ', 'T') + '+09:00');
-    const age = (Date.now() - at) / 36e5;
-    stale = age > CONFIG.STALE_HOURS;
+    stale = (Date.now() - at) / 36e5 > CONFIG.STALE_HOURS;
     $('#updated').textContent = 'Price list: ' + priceDate + ' (Japan time)';
   }
-  if (stale) {
-    $('#staleNote').textContent = 'Prices are being refreshed. Add the boxes you want and send your quote — we reply with current prices.';
-    $('#staleNote').classList.remove('hide');
-  }
+  if (stale) { $('#staleNote').textContent = 'Prices are being refreshed. Add the boxes you want and send your quote — we reply with current prices.'; $('#staleNote').classList.remove('hide'); }
   const known = new Set(products.map(p => p.key));
   Object.keys(cart).forEach(k => { if (!known.has(k)) delete cart[k]; });
   store.set('pj_cart_v1', cart);
   $('#rateNote').textContent = 'Approximate rates: 1 USD = ¥' + rates.USD.toFixed(1) + ' · 1 EUR = ¥' + rates.EUR.toFixed(1) + (rates.date ? ' (' + rates.date + ')' : '') + '. You pay in JPY.';
   render();
-}).catch(() => {
-  $('#count').textContent = '';
-  $('#fail').classList.remove('hide');
+}).catch(() => { $('#count').textContent = ''; $('#fail').classList.remove('hide'); });
 });
-}
 </script>
 </body>
 </html>
