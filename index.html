@@ -4,10 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pokemew Japan — Sealed Japanese TCG Boxes, Shipped Worldwide</title>
-<meta name="description" content="Sealed Japanese trading card booster boxes — Pokémon, One Piece, Dragon Ball, Yu-Gi-Oh! and more — shipped from Japan worldwide to collectors, shops and resellers. Live prices in JPY with shipping estimates.">
+<meta name="description" content="Sealed Japanese trading card booster boxes — Pokémon, One Piece, Dragon Ball, Yu-Gi-Oh! and more — shipped from Japan worldwide to collectors, shops and resellers. Daily prices in JPY with shipping estimates.">
+<meta name="theme-color" content="#2346c8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://mentuyu56.github.io/pokemew-japan/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="pokemew Japan">
+<meta property="og:title" content="pokemew Japan — Sealed Japanese TCG Boxes, Shipped Worldwide">
+<meta property="og:description" content="Pokémon, One Piece, Dragon Ball and more. Japanese edition booster boxes from 1 box, shipped by FedEx, DHL or UPS. Daily prices in JPY.">
+<meta property="og:url" content="https://mentuyu56.github.io/pokemew-japan/">
+<meta property="og:image" content="https://mentuyu56.github.io/pokemew-japan/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<!-- non-blocking: the page renders with system fonts if Google Fonts is slow or blocked -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* pokemew Japan catalog — light theme only. Settings in CONFIG near the end. */
 :root{color-scheme:light;--bg:#ffffff;--ink:#16181d;--mute:#5f6672;--line:#e4e7ec;--soft:#f5f6f8;
@@ -22,6 +36,7 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 .hide{display:none!important}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -35,13 +50,12 @@ button{cursor:pointer}
 .nav{display:flex;gap:6px}
 .nav a,.nav button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
 .nav i{font-style:normal;background:var(--accent);color:#fff;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;font-size:12px;padding:0 5px}
-.strip{background:#eef2ff;color:#1b2f86;font-size:13px;font-weight:600;text-align:center;padding:8px 16px}
-.head{padding-top:22px;padding-bottom:6px}
-.head h1{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.02em}
-.head h2{font-size:18px;font-weight:700;margin-top:18px}
+.head{padding-top:18px}
+.head h1{font-size:clamp(20px,3.2vw,30px);font-weight:800;letter-spacing:-.015em}
 .head p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.head p b{color:#1b2f86;font-weight:600}
 @media(max-width:480px){.nav a[href="#terms"]{display:none}}
-@media(max-width:560px){.logo{font-size:19px}.logo i{width:26px;height:26px;font-size:15px}.nav a,.nav button{padding:0 11px;font-size:13px}.head{padding-top:16px}.head p{font-size:14px}}
+@media(max-width:560px){.logo{font-size:19px}.logo i{width:26px;height:26px;font-size:15px}.nav a,.nav button{padding:0 11px;font-size:13px}.head{padding-top:12px}.head p{font-size:13px;margin-top:4px}.head .long{display:none}}
 </style>
 <header class="top">
   <div class="wrap">
@@ -49,11 +63,11 @@ button{cursor:pointer}
     <nav class="nav" aria-label="Main"><a href="#terms">How it works</a><span id="chatTop" class="nav"></span><button id="navQuote" type="button">Quote <i id="navN">0</i></button></nav>
   </div>
 </header>
-<div class="strip">Sealed Japanese boxes · Ships worldwide by FedEx, DHL or UPS · Prices in JPY · From 1 box</div>
+<noscript><p class="wrap" style="padding:16px;background:#fff7e0">This catalog needs JavaScript. Please enable it, or message us on WhatsApp for the price list.</p></noscript>
 <section class="head wrap">
-  <h1>pokemew Japan</h1>
-  <p>Japanese edition booster boxes and special sets, shipped worldwide from Japan — for collectors, shops and resellers. Prices update daily.</p>
-  <h2>Products</h2>
+  <h1>Sealed Japanese TCG boxes, shipped worldwide</h1>
+  <p><span class="long">Japanese edition booster boxes and special sets for collectors, shops and resellers. </span><b>FedEx · DHL · UPS · Prices in JPY · From 1 box</b></p>
+  <h2 class="sr">Products</h2>
 </section>
 
 <style>
@@ -69,6 +83,16 @@ button{cursor:pointer}
 .chips em{font-style:normal;opacity:.6;margin-left:6px;font-weight:500}
 .meta{font-size:13px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
 .notice{background:#fff7e0;color:var(--warn);padding:10px 14px;border-radius:10px;font-size:14px;font-weight:600}
+.tools{justify-content:space-between}
+@media(max-width:560px){
+  .panel{padding:10px;gap:10px;margin-top:10px}
+  .search{min-height:44px}
+  .chips button{min-height:38px;padding:0 13px}
+  .tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .tools .meta{grid-column:1/-1;order:2;font-size:12px}
+  .tools .row{display:contents}
+  .tools .sel{width:100%;min-height:40px}
+}
 </style>
 <div class="wrap">
   <div class="panel">
@@ -76,8 +100,8 @@ button{cursor:pointer}
     <div class="sbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" class="search" type="search" placeholder="Search name or set code (e.g. SV9a, OP12, 151)" aria-label="Search products" autocomplete="off"></div>
     <div class="chips" id="chips" role="toolbar" aria-label="Filter by game"></div>
-    <div class="row" style="justify-content:space-between">
-      <span class="meta" style="display:block"><span id="count">Loading the live price list…</span> <span id="updated"></span></span>
+    <div class="row tools">
+      <span class="meta" style="display:block"><span id="count" role="status">Loading the price list…</span> <span id="updated"></span></span>
       <span class="row">
       <select id="sort" class="sel" aria-label="Sort">
         <option value="new">Newest release</option>
@@ -97,6 +121,7 @@ button{cursor:pointer}
 
 <style>
 main{padding:16px 0 120px}
+@media(max-width:560px){main{padding-top:10px}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:10px!important}.price{font-size:20px!important}.name{font-size:15px!important}}
 .card{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px}
@@ -108,6 +133,9 @@ main{padding:16px 0 120px}
 .badge{position:absolute;right:6px;bottom:6px;background:rgba(22,24,29,.85);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
 .tag{position:absolute;top:6px;left:6px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
 .tag.pre{background:var(--ink)}
+.tag.low{background:#b54708}
+.tag.out{background:#b42318}
+.card.soldout .pic img{opacity:.45}
 .game{font-size:13px;color:var(--mute);margin-top:4px}
 .name{font-size:16px;font-weight:800;line-height:1.3}
 .jp,.info{font-size:12px;color:var(--mute)}
@@ -118,14 +146,15 @@ main{padding:16px 0 120px}
 .step button:disabled{background:var(--soft);color:#b5bac3}
 .step input{font-size:16px;width:100%}
 .add{min-height:46px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:700;font-size:15px}
+.add:disabled{background:#d9dde3;color:#5f6672;cursor:not-allowed}
 .inq{font-size:12px;color:var(--ok);font-weight:600;text-align:center}
 .empty{padding:48px 0;text-align:center;color:var(--mute)}
 .empty button{margin-top:12px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:600}
 </style>
 <main class="wrap">
-  <div class="grid" id="grid" aria-live="polite"></div>
+  <div class="grid" id="grid"></div>
   <div class="empty hide" id="empty"><p>No boxes match your search.</p><button id="clear" type="button">Clear search and filters</button></div>
-  <div class="empty hide" id="fail"><p><b>The live price list could not be loaded right now.</b><br>Please refresh in a minute, or message us and we will send current prices.</p></div>
+  <div class="empty hide" id="fail"><p><b>The price list could not be loaded right now.</b><br>Please refresh in a minute, or message us and we will send current prices.</p></div>
 </main>
 
 <style>
@@ -140,7 +169,7 @@ main{padding:16px 0 120px}
   <div class="wrap">
     <h2>How buying from us works</h2>
     <div class="tgrid">
-      <div><h3>Quotes, not checkout</h3><p>Your request is a quote, not an order. We reply with stock and the final shipping cost. Prices here are current list prices and are confirmed in our reply. A confirmed quote is valid for 48 hours.</p></div>
+      <div><h3>Quotes, not checkout</h3><p>Your request is a quote, not an order. We reply with stock and the final shipping cost. Prices here are updated once a day and are confirmed in our reply. A confirmed quote is valid for 48 hours.</p></div>
       <div><h3>Payment</h3><p>Payment is in Japanese yen (JPY) by Wise or PayPal, after we confirm your quote. Amounts in USD or EUR are approximate.</p></div>
       <div><h3>Shipping</h3><p>FedEx, DHL or UPS with tracking. Choose your courier in the quote and see typical delivery days; estimates use the box weights plus packing and include fuel and peak-season surcharges. A remote-area fee applies only to remote addresses. In-stock boxes ship within 1 business day after payment.</p></div>
       <div><h3>Import duties</h3><p>United States: we can ship duties prepaid (DDP) and include an estimate in our reply. Other destinations: import duties and taxes are paid by the recipient on delivery.</p></div>
@@ -182,6 +211,8 @@ main{padding:16px 0 120px}
 .line .ctl .rm{margin-left:auto;min-width:auto;padding:0 12px;font-weight:600;font-size:14px;background:#fff}
 .sum{display:grid;gap:8px}
 .sum div{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.sum div>span:first-child{flex:1 1 auto}
+.sum div>span:last-child{flex:none;white-space:nowrap;text-align:right}
 .sum .tot{font-size:18px;font-weight:800;border-top:1px solid var(--line);padding-top:8px}
 .small{font-size:13px;color:var(--mute);margin:0}
 .f{display:grid;gap:6px}
@@ -198,7 +229,8 @@ main{padding:16px 0 120px}
 .send a,.send button{display:flex;justify-content:center;align-items:center;min-height:50px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;border:0}
 .pdf{background:var(--accent);color:#fff}
 .wa{background:#1fa855;color:#fff}.ms{background:#0a7cff;color:#fff}.ig{background:#c13584;color:#fff}.cp{background:#fff;border:1px solid var(--line)!important}
-.done{background:#e8f5ee;color:#0b4f31;border-radius:12px;padding:12px 14px;font-size:14px}
+.done{background:#e8f5ee;color:#0b4f31;padding:12px 16px;font-size:14px;border-top:1px solid #cde9da}
+.hint{font-size:12px;color:var(--mute);font-weight:400}
 </style>
 <button class="fab hide" id="fab" type="button" aria-label="Open your quote">Your quote <i id="fabN">0</i><span id="fabT"></span></button>
 <div class="scrim hide" id="scrim"></div>
@@ -217,10 +249,10 @@ main{padding:16px 0 120px}
     <div class="box"><div class="sum" id="sum"></div><p class="small" id="shipNote"></p></div>
 
     <div class="box"><h3>Your details</h3>
-      <div class="f"><label for="bName">Your name / company *</label><input id="bName" autocomplete="organization" placeholder="e.g. Alex Morgan"></div>
+      <div class="f"><label for="bName">Your name / company * <span class="hint">— in English letters (A–Z)</span></label><input id="bName" autocomplete="organization" autocapitalize="words" spellcheck="false" placeholder="e.g. Alex Morgan / Kim Minsu" aria-describedby="nameErr"><p class="err hide" id="nameErr"></p></div>
       <div class="f"><label for="bEmail">Email (optional)</label><input id="bEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
       <div class="f"><label for="bPay">Preferred payment</label><select id="bPay"><option>Wise</option><option value="PayPal">PayPal (+5%)</option><option>Not decided</option></select></div>
-      <div class="f"><label for="bNotes">Notes (optional)</label><textarea id="bNotes" placeholder="Courier preference, case quote, delivery details…"></textarea></div>
+      <div class="f"><label for="bNotes">Notes (optional) <span class="hint">— in English</span></label><textarea id="bNotes" placeholder="Courier preference, case quote, delivery details…"></textarea></div>
     </div>
     <p class="err hide" id="formErr"></p>
 
@@ -232,9 +264,8 @@ main{padding:16px 0 120px}
       <a id="sendIg" class="ig" href="#" rel="noopener">Open Instagram</a>
       <button id="copy" class="cp" type="button">Copy quote as text</button>
     </div>
-    </div>
-    <div class="done hide" id="done"></div>
   </div>
+  <div class="done hide" id="done" role="status"></div>
 </aside>
 
 <script src="vendor/jspdf.umd.min.js" defer></script>
@@ -342,6 +373,18 @@ function loadFeed() {
   });
 }
 const getJSON = u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+// data/prices.json is written once a day by .github/workflows/update-prices.yml (served from this site, so it
+// also works where Google is blocked). The live Google Sheet is only a fallback when the file is missing.
+function loadProducts() {
+  if (window.PJ_TEST_FEED) return loadFeed().then(rowsFromGviz);
+  return getJSON('data/prices.json').then(j => {
+    if (j && Array.isArray(j.products) && j.products.length) {
+      if (j.rates && j.rates.USD && j.rates.EUR) rates = j.rates;
+      return j.products;
+    }
+    return Promise.all([loadFeed(), loadRates()]).then(([resp]) => rowsFromGviz(resp));
+  });
+}
 function cellVal(c) {
   if (!c || c.v == null) return '';
   const v = c.v;
@@ -355,18 +398,32 @@ function cellVal(c) {
   }
   return v;
 }
-function parseFeed(resp) {
+function rowsFromGviz(resp) {
   const cols = resp.table.cols.map(c => (c.label || c.id || '').trim().toLowerCase());
   return resp.table.rows.map(r => {
     const o = {}; cols.forEach((k, i) => { o[k] = cellVal(r.c[i]); }); return o;
-  }).filter(o => (o.name_en || o.name_jp) && Number(o.price_jpy) > 0).map((o, i) => {
+  });
+}
+// optional sheet column "stock": e.g. "In stock", "Few left", "Sold out" (blank = normal)
+function stockState(v) {
+  const s = String(v ?? '').trim().toLowerCase();
+  if (!s) return '';
+  if (/sold|out of stock|unavailable|^0$|^no$|売切|売り切れ|在庫なし|欠品/.test(s)) return 'out';
+  if (/few|low|last|limited|^[1-3]$|残りわずか|僅少/.test(s)) return 'low';
+  return '';
+}
+function normalize(rows) {
+  return rows.filter(o => (o.name_en || o.name_jp) && Number(o.price_jpy) > 0).map((o, i) => {
+    for (const k of ['sku', 'name_en', 'name_jp', 'set_code', 'brand', 'image_url', 'price_date', 'type']) o[k] = String(o[k] ?? '').trim();
     o.price = Number(o.price_jpy);
     o.release_date = String(o.release_date || '').slice(0, 10);
     if (!/^(19[89]|20)\d\d-/.test(o.release_date)) o.release_date = '';
     o.key = String(o.sku || '').trim() || ((o.set_code || '') + '|' + (o.name_en || o.name_jp));
     o.game = detectGame(o); o.title = cleanName(o); o.kind = kindOf(o); o.i = i;
-    o.img = IMAGES[o.name_en] || IMAGES[o.sku] || (/^https:\/\//.test(o.image_url || '') ? o.image_url : '');
-    o.weight = +WEIGHTS[o.name_en] || CONFIG.DEFAULT_WEIGHT_G;
+    o.stockState = stockState(o.stock);
+    // images/weights are keyed by SKU (rename-safe); English name is the fallback for rows without SKU
+    o.img = IMAGES[o.sku] || IMAGES[o.name_en] || (/^https:\/\//.test(o.image_url || '') ? o.image_url : '');
+    o.weight = +WEIGHTS[o.sku] || +WEIGHTS[o.name_en] || CONFIG.DEFAULT_WEIGHT_G;
     return o;
   });
 }
@@ -468,7 +525,9 @@ const qOf = p => pending[p.key] || cart[p.key] || 1;
 function pic(p) {
   const today = todayStr();
   let tag = '';
-  if (p.release_date && p.release_date > today) tag = '<span class="tag pre">Pre-order</span>';
+  if (p.stockState === 'out') tag = '<span class="tag out">Sold out</span>';
+  else if (p.release_date && p.release_date > today) tag = '<span class="tag pre">Pre-order</span>';
+  else if (p.stockState === 'low') tag = '<span class="tag low">Few left</span>';
   else if (p.release_date && (new Date(today) - new Date(p.release_date)) / 864e5 <= CONFIG.NEW_DAYS) tag = '<span class="tag">New</span>';
   return '<div class="pic">' + thumb(p) + tag + '<span class="badge">' + esc(p.kind === 'Sealed booster box' ? 'BOX' : 'Special') + '</span></div>';
 }
@@ -476,12 +535,14 @@ function cardHTML(p) {
   const inq = cart[p.key] || 0, q = qOf(p), k = esc(p.key);
   const priceBlock = stale ? '<div class="price">Price on request</div>'
     : '<div class="price">' + yen(p.price) + '<span>' + esc(approx(p.price)) + '</span></div>';
-  return '<article class="card">' + pic(p) + '<span class="game">' + esc(G[p.game].label + (p.set_code ? ' · ' + p.set_code : '')) + '</span>' +
+  const out = p.stockState === 'out';
+  return '<article class="card' + (out ? ' soldout' : '') + '">' + pic(p) + '<span class="game">' + esc(G[p.game].label + (p.set_code ? ' · ' + p.set_code : '')) + '</span>' +
     '<h3 class="name">' + esc(p.title) + '</h3><span class="jp">' + esc(p.name_jp) + '</span>' +
     '<span class="info">' + esc(p.release_date ? 'Released ' + p.release_date : '') + '</span>' + priceBlock +
     '<div class="step"><button type="button" data-minus="' + k + '" aria-label="One less"' + (q <= 1 ? ' disabled' : '') + '>−</button>' +
     '<input type="number" inputmode="numeric" min="1" max="999" value="' + q + '" data-q="' + k + '" aria-label="Quantity"><button type="button" data-plus="' + k + '" aria-label="One more">+</button></div>' +
-    '<button class="add" type="button" data-add="' + k + '">' + (inq ? 'Update quote' : 'Add to quote') + '</button>' +
+    (out ? '<button class="add" type="button" disabled>Sold out</button>'
+      : '<button class="add" type="button" data-add="' + k + '">' + (inq ? 'Update quote' : 'Add to quote') + '</button>') +
     (inq ? '<span class="inq">' + inq + ' in your quote</span>' : '') + '</article>';
 }
 function render() {
@@ -507,7 +568,7 @@ function renderCart() {
   $('#fabN').textContent = n; $('#navN').textContent = n;
   $('#fabT').textContent = stale ? '' : yen(t.sub);
   $('#lines').innerHTML = t.items.length ? t.items.map(({ p, q }) =>
-    '<div class="line"><div class="th">' + thumb(p) + '</div><div><div class="n">' + esc(G[p.game].label + ' — ' + p.title) + '</div><div class="s">' + esc([p.set_code, p.name_jp].filter(Boolean).join(' · ')) + '</div><div class="s">' + (stale ? '' : yen(p.price) + ' each') + '</div></div>' +
+    '<div class="line"><div class="th">' + thumb(p) + '</div><div><div class="n">' + esc(G[p.game].label + ' — ' + p.title) + '</div><div class="s">' + esc([p.set_code, p.name_jp].filter(Boolean).join(' · ')) + '</div><div class="s">' + (stale ? '' : yen(p.price) + ' each') + (p.stockState === 'out' ? ' · <b style="color:#b42318">Sold out</b>' : '') + '</div></div>' +
     '<div class="a">' + (stale ? '—' : yen(p.price * q)) + '</div><div class="ctl"><button type="button" data-dec="' + esc(p.key) + '" aria-label="One less">−</button><output>' + q + '</output>' +
     '<button type="button" data-inc="' + esc(p.key) + '" aria-label="One more">+</button><button type="button" class="rm" data-rm="' + esc(p.key) + '">Remove</button></div></div>').join('')
     : '<p class="small">Your quote is empty. Add boxes from the catalog.</p>';
@@ -594,12 +655,24 @@ function makePdf() {
   terms.forEach(s => { const lines = doc.splitTextToSize(s, W - 2 * M); doc.text(lines, M, y); y += lines.length * 4 + 1.5; });
   return doc;
 }
+// PDF fonts are Latin-only, so names/notes in other scripts would vanish from the PDF.
+const LATIN_OK = /^[\x20-\x7E\u00A0-\u024F\u1E00-\u1EFF\u2010-\u2026\s]*$/;
+const nameProblem = v => !v.trim() ? 'Enter your name or company.'
+  : (!LATIN_OK.test(v) || !/[A-Za-z]/.test(v)) ? 'Please write your name / company in English letters (A–Z).' : '';
+function checkName() {
+  const m = $('#bName').value.trim() ? nameProblem($('#bName').value) : '';
+  $('#nameErr').textContent = m; $('#nameErr').classList.toggle('hide', !m);
+  $('#bName').setAttribute('aria-invalid', m ? 'true' : 'false');
+  return !m;
+}
 function validate() {
   const errs = [];
   if (!cartItems().length) errs.push('Add at least one box.');
   if (!$('#bCountry').value) errs.push('Choose your ship-to country.');
   if ($('#bCountry').value === 'US' && !$('#bState').value) errs.push('Choose your US state.');
-  if (!$('#bName').value.trim()) errs.push('Enter your name or company.');
+  const np = nameProblem($('#bName').value); if (np) errs.push(np);
+  if (!LATIN_OK.test($('#bNotes').value)) errs.push('Please write the notes in English letters.');
+  checkName();
   const e = $('#bEmail').value.trim();
   if (e && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) errs.push('Check your email address.');
   $('#formErr').textContent = errs.join(' ');
@@ -656,6 +729,7 @@ function toggleRegion() {
 }
 
 /* ---------- events ---------- */
+function refocus(sel) { const el = document.querySelector(sel); if (el && !el.disabled) { el.focus(); return true; } return false; }
 function setQty(k, d) {
   const n = Math.max(0, (cart[k] || 0) + d);
   if (n) cart[k] = n; else delete cart[k];
@@ -671,12 +745,15 @@ document.addEventListener('click', e => {
   }
   if (t.dataset.add) {
     const k = t.dataset.add, p = products.find(x => x.key === k); if (!p) return;
-    cart[k] = qOf(p); delete pending[k]; store.set('pj_cart_v1', cart); quoteNo = ''; render(); return;
+    cart[k] = qOf(p); delete pending[k]; store.set('pj_cart_v1', cart); quoteNo = ''; render();
+    refocus('[data-add="' + CSS.escape(k) + '"]'); return;
   }
   if (t.dataset.inc) setQty(t.dataset.inc, 1);
   else if (t.dataset.dec) setQty(t.dataset.dec, -1);
   else if (t.dataset.rm) setQty(t.dataset.rm, -1e9);
-  else if (t.dataset.g) { game = t.dataset.g; render(); }
+  else if (t.dataset.g) { game = t.dataset.g; render(); refocus('[data-g="' + CSS.escape(game) + '"]'); }
+  if (t.dataset.inc || t.dataset.dec) refocus('[data-' + (t.dataset.inc ? 'inc' : 'dec') + '="' + CSS.escape(t.dataset.inc || t.dataset.dec) + '"]') || $('#close').focus();
+  else if (t.dataset.rm) $('#close').focus();
 });
 document.addEventListener('error', e => { const im = e.target; if (im.tagName === 'IMG' && im.dataset.ph) im.outerHTML = im.dataset.ph; }, true);
 document.addEventListener('change', e => {
@@ -693,8 +770,12 @@ $('#sort').value = sort; $('#cur').value = cur;
 $('#sort').addEventListener('change', e => { sort = e.target.value; store.set('pj_sort', sort); render(); });
 $('#cur').addEventListener('change', e => { cur = e.target.value; store.set('pj_cur', cur); render(); });
 $('#clear').addEventListener('click', () => { query = ''; game = 'all'; $('#q').value = ''; render(); });
-const openSheet = () => { $('#sheet').classList.remove('hide'); $('#scrim').classList.remove('hide'); $('#close').focus(); };
-const closeSheet = () => { $('#sheet').classList.add('hide'); $('#scrim').classList.add('hide'); $('#fab').focus(); };
+const background = () => document.querySelectorAll('body > :not(#sheet):not(#scrim):not(script):not(style)');
+const openSheet = () => { $('#sheet').classList.remove('hide'); $('#scrim').classList.remove('hide'); background().forEach(el => el.inert = true); $('#close').focus(); };
+const closeSheet = () => {
+  $('#sheet').classList.add('hide'); $('#scrim').classList.add('hide'); background().forEach(el => el.inert = false);
+  ($('#fab').classList.contains('hide') ? $('#navQuote') : $('#fab')).focus();
+};
 $('#fab').addEventListener('click', openSheet);
 $('#navQuote').addEventListener('click', openSheet);
 $('#close').addEventListener('click', closeSheet);
@@ -702,6 +783,8 @@ $('#scrim').addEventListener('click', closeSheet);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').classList.contains('hide')) closeSheet(); });
 ['#bCountry', '#bState', '#bRegion', '#bPay'].forEach(s => $(s).addEventListener('change', () => { toggleRegion(); saveForm(); renderCart(); }));
 ['#bName', '#bEmail', '#bPay'].forEach(s => $(s).addEventListener('change', saveForm));
+$('#bName').addEventListener('change', checkName);
+$('#bName').addEventListener('input', () => { if (!$('#nameErr').classList.contains('hide')) checkName(); });
 
 const pdfName = () => quoteNo + '.pdf';
 $('#share').addEventListener('click', async () => {
@@ -739,16 +822,21 @@ initContacts();
 Promise.all([getJSON('data/rates.json'), getJSON('data/weights.json'), getJSON('data/images.json'), getJSON('data/surcharges.json')]).then(([r, w, im, su]) => {
   SHIP = r; WEIGHTS = w || {}; IMAGES = im || {}; SUR = su;
   initCountries();
-  return Promise.all([loadFeed(), loadRates()]);
-}).then(([resp]) => {
-  products = parseFeed(resp);
+  return loadProducts();
+}).then(rows => {
+  products = normalize(rows);
   const dates = products.map(p => String(p.price_date || '')).filter(Boolean).sort();
   priceDate = dates.length ? dates[dates.length - 1] : '';
   if (priceDate) {
     const d = priceDate.trim();
     const at = /^\d{4}-\d{2}-\d{2}$/.test(d) ? new Date(d + 'T23:59:59+09:00') : new Date(d.replace(' ', 'T') + '+09:00');
     stale = (Date.now() - at) / 36e5 > CONFIG.STALE_HOURS;
-    $('#updated').textContent = '· Prices from offers up to ' + priceDate + ' (Japan time)';
+    $('#updated').textContent = '· Prices as of ' + priceDate + ' (Japan time)';
+  }
+  if (stale) {
+    // prices are hidden, so sorting by price makes no sense
+    $('#sort').querySelectorAll('option[value=hi],option[value=lo]').forEach(o => o.remove());
+    if (sort === 'hi' || sort === 'lo') { sort = 'new'; $('#sort').value = sort; }
   }
   if (stale) { $('#staleNote').textContent = 'Prices are being refreshed. Add the boxes you want and send your quote — we reply with current prices.'; $('#staleNote').classList.remove('hide'); }
   const known = new Set(products.map(p => p.key));
