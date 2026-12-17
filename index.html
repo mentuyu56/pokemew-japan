@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pokemew Japan — Sealed Japanese TCG Boxes, Shipped Worldwide</title>
-<meta name="description" content="Sealed Japanese trading card booster boxes — Pokémon, One Piece, Dragon Ball, Yu-Gi-Oh! and more — shipped from Japan worldwide to collectors, shops and resellers. Daily prices in JPY with shipping estimates.">
+<meta name="description" content="Sealed Japanese trading card booster boxes — Pokémon, One Piece, Dragon Ball, Yu-Gi-Oh! and more — shipped from Japan worldwide to collectors, shops and resellers. Daily prices in JPY with shipping estimates. Bulk cards and PSA-graded cards on request.">
 <meta name="theme-color" content="#2346c8">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://mentuyu56.github.io/pokemew-japan/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="pokemew Japan">
 <meta property="og:title" content="pokemew Japan — Sealed Japanese TCG Boxes, Shipped Worldwide">
-<meta property="og:description" content="Pokémon, One Piece, Dragon Ball and more. Japanese edition booster boxes from 1 box, shipped by FedEx, DHL or UPS. Daily prices in JPY.">
+<meta property="og:description" content="Pokémon, One Piece, Dragon Ball and more. Japanese edition booster boxes from 1 box, shipped by FedEx, DHL or UPS. Daily prices in JPY. Bulk and PSA on request.">
 <meta property="og:url" content="https://mentuyu56.github.io/pokemew-japan/">
 <meta property="og:image" content="https://mentuyu56.github.io/pokemew-japan/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -46,7 +46,7 @@ button{cursor:pointer}
 .top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:25}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:58px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
-.logo i{width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-style:normal;font-size:17px;font-weight:800}
+.logo img{width:36px;height:36px;border-radius:50%;flex:none;border:1px solid var(--line)}
 .nav{display:flex;gap:6px}
 .nav a,.nav button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
 .nav i{font-style:normal;background:var(--accent);color:#fff;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;font-size:12px;padding:0 5px}
@@ -54,19 +54,22 @@ button{cursor:pointer}
 .head h1{font-size:clamp(20px,3.2vw,30px);font-weight:800;letter-spacing:-.015em}
 .head p{margin:6px 0 0;color:var(--mute);font-size:15px}
 .head p b{color:#1b2f86;font-weight:600}
-@media(max-width:480px){.nav a[href="#terms"]{display:none}}
-@media(max-width:560px){.logo{font-size:19px}.logo i{width:26px;height:26px;font-size:15px}.nav a,.nav button{padding:0 11px;font-size:13px}.head{padding-top:12px}.head p{font-size:13px;margin-top:4px}.head .long{display:none}}
+@media(max-width:480px){.nav a[href="#terms"]{display:none}.logo{font-size:17px!important;gap:6px}.top .wrap{gap:6px}}
+.logo{flex:none}
+@media(max-width:374px){#chatTop{display:none}}
+.head p a{color:inherit}
+@media(max-width:560px){.logo{font-size:19px}.logo img{width:32px;height:32px}.nav a,.nav button{padding:0 11px;font-size:13px}.head{padding-top:12px}.head p{font-size:13px;margin-top:4px}.head .long{display:none}}
 </style>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#"><i>p</i>pokemew Japan</a>
+    <a class="logo" href="#"><img src="images/logo.webp" width="36" height="36" alt="">pokemew Japan</a>
     <nav class="nav" aria-label="Main"><a href="#terms">How it works</a><span id="chatTop" class="nav"></span><button id="navQuote" type="button">Quote <i id="navN">0</i></button></nav>
   </div>
 </header>
 <noscript><p class="wrap" style="padding:16px;background:#fff7e0">This catalog needs JavaScript. Please enable it, or message us on WhatsApp for the price list.</p></noscript>
 <section class="head wrap">
   <h1>Sealed Japanese TCG boxes, shipped worldwide</h1>
-  <p><span class="long">Japanese edition booster boxes and special sets for collectors, shops and resellers. </span><b>FedEx · DHL · UPS · Prices in JPY · From 1 box</b></p>
+  <p><span class="long">Japanese edition booster boxes and special sets for collectors, shops and resellers. </span><b>FedEx · DHL · UPS · Prices in JPY · From 1 box · <a href="#ask">Bulk &amp; PSA on request</a></b></p>
   <h2 class="sr">Products</h2>
 </section>
 
@@ -150,11 +153,21 @@ main{padding:16px 0 120px}
 .inq{font-size:12px;color:var(--ok);font-weight:600;text-align:center}
 .empty{padding:48px 0;text-align:center;color:var(--mute)}
 .empty button{margin-top:12px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:600}
+.ask{margin-top:24px;border:1px solid #c9d4fb;background:#eef2ff;border-radius:14px;padding:18px;display:grid;gap:10px}
+.ask h2{font-size:20px;font-weight:800}
+.ask p{margin:0;color:#2b2f36;font-size:15px}
+.ask .btns{display:flex;gap:8px;flex-wrap:wrap}
+.ask .btns a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;font-weight:700;text-decoration:none;color:#fff}
 </style>
 <main class="wrap">
   <div class="grid" id="grid"></div>
-  <div class="empty hide" id="empty"><p>No boxes match your search.</p><button id="clear" type="button">Clear search and filters</button></div>
+  <div class="empty hide" id="empty"><p>No boxes match your search. We can probably still get it for you — ask us below.</p><button id="clear" type="button">Clear search and filters</button></div>
   <div class="empty hide" id="fail"><p><b>The price list could not be loaded right now.</b><br>Please refresh in a minute, or message us and we will send current prices.</p></div>
+  <section class="ask" id="ask">
+    <h2>Can't find what you need?</h2>
+    <p>This list shows the boxes we sell most often. We also source <b>bulk cards, PSA-graded cards, cases (cartons), promos and other sealed products</b> through our wholesale partners in Japan. Send us the item and quantity and we will reply with a price.</p>
+    <div class="btns"><a class="wa askWa" href="#" target="_blank" rel="noopener">Ask on WhatsApp</a><a class="ig askIg" href="#" target="_blank" rel="noopener">Ask on Instagram</a><a class="ms askMs" href="#" target="_blank" rel="noopener">Ask on Messenger</a></div>
+  </section>
 </main>
 
 <style>
@@ -169,13 +182,15 @@ main{padding:16px 0 120px}
   <div class="wrap">
     <h2>How buying from us works</h2>
     <div class="tgrid">
-      <div><h3>Quotes, not checkout</h3><p>Your request is a quote, not an order. We reply with stock and the final shipping cost. Prices here are updated once a day and are confirmed in our reply. A confirmed quote is valid for 48 hours.</p></div>
+      <div><h3>Quotes, not checkout</h3><p>Your request is a quote, not an order. We reply with availability and the final shipping cost. Prices here are updated once a day and are confirmed in our reply. A confirmed quote is valid for 48 hours.</p></div>
       <div><h3>Payment</h3><p>Payment is in Japanese yen (JPY) by Wise or PayPal, after we confirm your quote. Amounts in USD or EUR are approximate.</p></div>
-      <div><h3>Shipping</h3><p>FedEx, DHL or UPS with tracking. Choose your courier in the quote and see typical delivery days; estimates use the box weights plus packing and include fuel and peak-season surcharges. A remote-area fee applies only to remote addresses. In-stock boxes ship within 1 business day after payment.</p></div>
+      <div><h3>Shipping</h3><p>FedEx, DHL or UPS with tracking. Choose your courier in the quote and see typical delivery days; estimates use the box weights plus packing and include fuel and peak-season surcharges. A remote-area fee applies only to remote addresses.</p></div>
+      <div><h3>Sourcing and dispatch</h3><p>We source boxes through our wholesale partners in Japan after you confirm, so availability is checked for each quote. Most orders ship within a few business days of payment; we tell you the expected dispatch date in our reply.</p></div>
       <div><h3>Import duties</h3><p>United States: we can ship duties prepaid (DDP) and include an estimate in our reply. Other destinations: import duties and taxes are paid by the recipient on delivery.</p></div>
       <div><h3>Condition</h3><p>All boxes are Japanese edition and factory sealed. Whether a box has shrink-wrap depends on the manufacturer.</p></div>
       <div><h3>Damage or loss</h3><p>If a box arrives damaged, send us photos when you open the parcel and we refund part of the price based on the damage. Parcels lost or stolen in transit are refunded.</p></div>
       <div><h3>Order size</h3><p>No minimum — you can order a single box. Case (carton) prices differ from box prices, so ask us for a case quote.</p></div>
+      <div><h3>Not on the list?</h3><p>Bulk cards, PSA-graded cards, promos and other products are available on request. Message us with the item and quantity.</p></div>
       <div><h3>Invoice name</h3><p>pokemew Japan is our brand. Invoices and payment requests are issued under our registered trade name, <span class="trade"></span>.</p></div>
     </div>
     <div class="foot">
@@ -252,7 +267,7 @@ main{padding:16px 0 120px}
       <div class="f"><label for="bName">Your name / company * <span class="hint">— in English letters (A–Z)</span></label><input id="bName" autocomplete="organization" autocapitalize="words" spellcheck="false" placeholder="e.g. Alex Morgan / Kim Minsu" aria-describedby="nameErr"><p class="err hide" id="nameErr"></p></div>
       <div class="f"><label for="bEmail">Email (optional)</label><input id="bEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
       <div class="f"><label for="bPay">Preferred payment</label><select id="bPay"><option>Wise</option><option value="PayPal">PayPal (+5%)</option><option>Not decided</option></select></div>
-      <div class="f"><label for="bNotes">Notes (optional) <span class="hint">— in English</span></label><textarea id="bNotes" placeholder="Courier preference, case quote, delivery details…"></textarea></div>
+      <div class="f"><label for="bNotes">Notes (optional) <span class="hint">— in English</span></label><textarea id="bNotes" placeholder="Courier preference, case quote, bulk / PSA requests…"></textarea></div>
     </div>
     <p class="err hide" id="formErr"></p>
 
@@ -626,7 +641,7 @@ function makePdf() {
   const Y = v => 'JPY ' + Math.round(v).toLocaleString('en-US');
   doc.setFont('helvetica', 'bold'); doc.setFontSize(18); doc.text('QUOTE REQUEST', M, 22);
   doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(90);
-  doc.text('Not an order or invoice. We confirm stock and shipping before payment.', M, 28);
+  doc.text('Not an order or invoice. We confirm availability and shipping before payment.', M, 28);
   doc.setTextColor(20); doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.text('pokemew Japan', W - M, 22, { align: 'right' });
   doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.text('Invoices issued as ' + asc(CONFIG.TRADE_NAME) + ', Japan', W - M, 27, { align: 'right' });
   const info = [['Quote No.', quoteNo], ['Date', todayStr()], ['Buyer', asc($('#bName').value)], ['Ship to', asc(countryLabel())],
@@ -700,6 +715,9 @@ function initContacts() {
   $('#sendMs').classList.toggle('hide', !CONFIG.MESSENGER);
   $('#sendIg').classList.toggle('hide', !CONFIG.INSTAGRAM);
   $('#sendMs').href = links.ms(); $('#sendIg').href = links.ig();
+  const askMsg = 'Hi! I am looking for an item that is not on your list: ';
+  [['.askWa', links.wa(askMsg)], ['.askIg', links.ig()], ['.askMs', links.ms()]].forEach(([sel, u]) =>
+    document.querySelectorAll(sel).forEach(a => { if (u) a.href = u; else a.remove(); }));
   document.querySelectorAll('.trade').forEach(el => el.textContent = CONFIG.TRADE_NAME);
   try { const probe = new File([''], 'q.pdf', { type: 'application/pdf' }); if (navigator.canShare && navigator.canShare({ files: [probe] })) $('#share').classList.remove('hide'); } catch {}
 }
@@ -791,7 +809,7 @@ $('#share').addEventListener('click', async () => {
   if (!prepare()) return;
   const doc = makePdf(); if (!doc) { say('PDF is still loading — please try again in a moment.'); return; }
   const file = new File([doc.output('blob')], pdfName(), { type: 'application/pdf' });
-  try { await navigator.share({ files: [file], title: 'Quote request ' + quoteNo, text: quoteText(true) }); say('Quote ' + quoteNo + ' shared. We will reply with stock and final shipping.'); }
+  try { await navigator.share({ files: [file], title: 'Quote request ' + quoteNo, text: quoteText(true) }); say('Quote ' + quoteNo + ' shared. We will reply with availability and final shipping.'); }
   catch (err) { if (err && err.name !== 'AbortError') say('Sharing was not available — use "Download quote PDF" and attach it in the chat.'); }
 });
 $('#dl').addEventListener('click', () => {
