@@ -165,7 +165,7 @@ main{padding:16px 0 120px}
   <div class="empty hide" id="fail"><p><b>The price list could not be loaded right now.</b><br>Please refresh in a minute, or message us and we will send current prices.</p></div>
   <section class="ask" id="ask">
     <h2>Can't find what you need?</h2>
-    <p>This list shows the boxes we sell most often. We also source <b>bulk cards, PSA-graded cards, cases (cartons), promos and other sealed products</b> through our wholesale partners in Japan. Send us the item and quantity and we will reply with a price.</p>
+    <p>This list shows the boxes we sell most often. We also handle <b>bulk cards, PSA-graded cards, cases (cartons), promos and other sealed products</b>. Send us the item and quantity and we will reply with a price.</p>
     <div class="btns"><a class="wa askWa" href="#" target="_blank" rel="noopener">Ask on WhatsApp</a><a class="ig askIg" href="#" target="_blank" rel="noopener">Ask on Instagram</a><a class="ms askMs" href="#" target="_blank" rel="noopener">Ask on Messenger</a></div>
   </section>
 </main>
@@ -184,8 +184,7 @@ main{padding:16px 0 120px}
     <div class="tgrid">
       <div><h3>Quotes, not checkout</h3><p>Your request is a quote, not an order. We reply with availability and the final shipping cost. Prices here are updated once a day and are confirmed in our reply. A confirmed quote is valid for 48 hours.</p></div>
       <div><h3>Payment</h3><p>Payment is in Japanese yen (JPY) by Wise or PayPal, after we confirm your quote. Amounts in USD or EUR are approximate.</p></div>
-      <div><h3>Shipping</h3><p>FedEx, DHL or UPS with tracking. Choose your courier in the quote and see typical delivery days; estimates use the box weights plus packing and include fuel and peak-season surcharges. A remote-area fee applies only to remote addresses.</p></div>
-      <div><h3>Sourcing and dispatch</h3><p>We source boxes through our wholesale partners in Japan after you confirm, so availability is checked for each quote. Most orders ship within a few business days of payment; we tell you the expected dispatch date in our reply.</p></div>
+      <div><h3>Shipping</h3><p>FedEx, DHL or UPS with tracking. Choose your courier in the quote and see typical delivery days; estimates use the box weights plus packing and include fuel and peak-season surcharges. A remote-area fee applies only to remote addresses. Orders ship within 2 business days after payment.</p></div>
       <div><h3>Import duties</h3><p>United States: we can ship duties prepaid (DDP) and include an estimate in our reply. Other destinations: import duties and taxes are paid by the recipient on delivery.</p></div>
       <div><h3>Condition</h3><p>All boxes are Japanese edition and factory sealed. Whether a box has shrink-wrap depends on the manufacturer.</p></div>
       <div><h3>Damage or loss</h3><p>If a box arrives damaged, send us photos when you open the parcel and we refund part of the price based on the damage. Parcels lost or stolen in transit are refunded.</p></div>
@@ -663,7 +662,7 @@ function makePdf() {
     'Prices are current list prices in JPY' + (priceDate ? ' (price list ' + priceDate + ')' : '') + ' and are confirmed in our reply. A confirmed quote is valid for 48 hours.',
     'Shipping is an estimate from our courier rate tables for the box weights plus packing, including fuel and peak-season surcharges. Delivery days are typical business days after pickup, not guaranteed, and exclude customs delays. A courier remote-area fee (usually JPY 3,900-5,070) is added in our reply only if your address is in a remote area.',
     'Import duties: US orders can be shipped duties prepaid (DDP) with an estimate in our reply; other destinations pay duties and taxes on delivery.',
-    'Payment in JPY by Wise or PayPal after confirmation. Please mention ' + quoteNo + ' in your message.'
+    'Payment in JPY by Wise or PayPal after confirmation. Orders ship within 2 business days after payment. Please mention ' + quoteNo + ' in your message.'
   ].filter(Boolean);
   if (t.sh && t.sh.best) terms.push('Shipping route code: ' + t.sh.best.ref);
   doc.setFontSize(8.5); doc.setTextColor(70);
