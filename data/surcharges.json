@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-16",
-"note": "FedEx: demand surcharge added per kg (eLogi FedEx tables exclude it). DHL/UPS: eLogi Nov22nd tables already include fuel and peak-season (繁忙期追加金), so 0 here. UPS zone 5 (US): +390 import processing fee as shown on eLogi.",
+"updated": "2026-12-18",
+"note": "FedEx: demand surcharge added per kg (eLogi FedEx tables exclude it), per Ken's eLogi sheet 混雑時割増金加算確認 (same as eLogi送料見積表_2026-11-22版): Asia/AU/NZ/India 15, Europe/Middle East/Africa 180, Americas 230; also applied to FICP and JAPENIA. DHL/UPS: eLogi Nov22nd tables already include fuel and peak-season (繁忙期追加金), so 0 here. UPS zone 5 (US): +390 import processing fee as shown on eLogi.",
 "region": {
 "AD": "EU",
 "AE": "MEISA",
@@ -216,13 +216,13 @@
 "EU": 180,
 "IL": 180,
 "IN": 15,
-"MEISA": 226,
-"AFR": 226,
-"AUNZ": 46,
+"MEISA": 180,
+"AFR": 180,
+"AUNZ": 15,
 "CNHK": 15,
 "KRTW": 15,
 "VN": 15,
-"ASIA": 28,
+"ASIA": 15,
 "ROW": 230
 },
 "dhl": {
