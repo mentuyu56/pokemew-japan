@@ -1,6 +1,6 @@
 {
-"fetched": "2026-12-16T23:48:01.912Z",
-"rates": {"USD":161.865,"EUR":174.064,"date":"2026-12-16"},
+"fetched": "2026-12-18T00:09:40.278Z",
+"rates": {"USD":161.551,"EUR":173.13,"date":"2026-12-18"},
 "products": [
 {"name_en":"Aura Seeker (M7)","name_jp":"ハドウシーカー（M7）","set_code":"M7","sku":"PK-M7-BOX-0065","price_jpy":6700,"release_date":"2026-11-27","image_url":"","price_date":"2026-12-17","brand":""},
 {"name_en":"Storm Emeralda (M6)","name_jp":"ストームエメラルダ（M6）","set_code":"M6","sku":"PK-M6-BOX-0063","price_jpy":7000,"release_date":"2026-07-31","image_url":"","price_date":"2026-12-17","brand":""},
