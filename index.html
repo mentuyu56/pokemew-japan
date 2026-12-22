@@ -360,7 +360,7 @@ function cleanName(p) {
   if (c) n = n.replace(new RegExp('\\s*\\(?' + c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\)?\\s*$', 'i'), '').trim();
   return n.replace(/\bPokemon\b/g, 'Pokémon') || c;
 }
-const kindOf = p => p.type || (/special box|collector box|premium set|futuristic box/i.test(p.name_en || '') ? 'Sealed special set' : 'Sealed booster box');
+const kindOf = p => p.type || (/\b\d+\s*set\b|\bPSA\s*10\b/i.test(p.name_en || '') ? 'Card set' : /special box|collector box|premium set|futuristic box/i.test(p.name_en || '') ? 'Sealed special set' : 'Sealed booster box');
 
 /* ---------- state ---------- */
 let products = [], rates = { ...CONFIG.FALLBACK_RATES }, stale = false, priceDate = '';
@@ -543,7 +543,7 @@ function pic(p) {
   else if (p.release_date && p.release_date > today) tag = '<span class="tag pre">Pre-order</span>';
   else if (p.stockState === 'low') tag = '<span class="tag low">Few left</span>';
   else if (p.release_date && (new Date(today) - new Date(p.release_date)) / 864e5 <= CONFIG.NEW_DAYS) tag = '<span class="tag">New</span>';
-  return '<div class="pic">' + thumb(p) + tag + '<span class="badge">' + esc(p.kind === 'Sealed booster box' ? 'BOX' : 'Special') + '</span></div>';
+  return '<div class="pic">' + thumb(p) + tag + '<span class="badge">' + esc(p.kind === 'Sealed booster box' ? 'BOX' : p.kind === 'Card set' ? 'SET' : 'Special') + '</span></div>';
 }
 function cardHTML(p) {
   const inq = cart[p.key] || 0, q = qOf(p), k = esc(p.key);
