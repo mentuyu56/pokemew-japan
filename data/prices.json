@@ -1,6 +1,6 @@
 {
-"fetched": "2026-12-24T00:15:12.919Z",
-"rates": {"USD":161.812,"EUR":172.771,"date":"2026-12-24"},
+"fetched": "2026-12-25T00:17:03.776Z",
+"rates": {"USD":161.943,"EUR":173.25,"date":"2026-12-25"},
 "products": [
 {"name_en":"Aura Seeker (M7)","name_jp":"ハドウシーカー（M7）","set_code":"M7","sku":"PK-M7-BOX-0065","price_jpy":6200,"release_date":"2026-11-27","image_url":"","price_date":"2026-12-24","brand":""},
 {"name_en":"Storm Emeralda (M6)","name_jp":"ストームエメラルダ（M6）","set_code":"M6","sku":"PK-M6-BOX-0063","price_jpy":6700,"release_date":"2026-07-31","image_url":"","price_date":"2026-12-24","brand":""},
@@ -124,8 +124,8 @@
 {"name_en":"Rush Duel CROSS ART COLLECTION","name_jp":"遊戯王ラッシュデュエルCROSS ART COLLECTION","set_code":"","sku":"","price_jpy":6600,"release_date":"2026-10-10","image_url":"","price_date":"2026-12-23","brand":""},
 {"name_en":"Ultra Limit FB04","name_jp":"限界を超えし者 FB04","set_code":"FB04","sku":"","price_jpy":8500,"release_date":"2024-11-08","image_url":"","price_date":"2026-12-22","brand":""},
 {"name_en":"Puella Magi Madoka Magica Magia Exedra (EX16BT)","name_jp":"魔法少女まどか☆マギカ","set_code":"EX16BT","sku":"","price_jpy":5900,"release_date":"2026-09-25","image_url":"","price_date":"2026-12-23","brand":""},
-{"name_en":"30th Celebration Premium Deck Set Espeon & Umbreon","name_jp":"30th CELEBRATION プレミアムデッキセット エーフィ・ブラッキー","set_code":"","sku":"PK-30THDECK-BOX-0086","price_jpy":11900,"release_date":"","image_url":"","price_date":"2026-12-23","brand":""},
-{"name_en":"Sky Legend (SM10b)","name_jp":"スカイレジェンド（SM10b）","set_code":"SM10b","sku":"PK-SM10b-BOX-0087","price_jpy":124400,"release_date":"","image_url":"","price_date":"2026-12-23","brand":""},
+{"name_en":"30th Celebration Premium Deck Set Espeon & Umbreon","name_jp":"30th CELEBRATION プレミアムデッキセット エーフィ・ブラッキー","set_code":"","sku":"PK-30THDECK-BOX-0086","price_jpy":11900,"release_date":"2026-09-16","image_url":"https://www.pokemoncenter-online.com/a/img/item/9900000008512/L/e4186168b47647b946a81cc6380eea86d2c341693481c4d7e4e75113432fb8d8.jpg","price_date":"2026-12-23","brand":""},
+{"name_en":"Sky Legend (SM10b)","name_jp":"スカイレジェンド（SM10b）","set_code":"SM10b","sku":"PK-SM10b-BOX-0087","price_jpy":124400,"release_date":"2019-04-26","image_url":"","price_date":"2026-12-23","brand":""},
 {"name_en":"Pokémon AR no duplicate 100set","name_jp":"AR バルク","set_code":"","sku":"","price_jpy":22400,"release_date":"","image_url":"","price_date":"2026-12-24","brand":""},
 {"name_en":"Pokémon AR PSA10 random 10set","name_jp":"AR PSA10 バルク","set_code":"","sku":"","price_jpy":49000,"release_date":"","image_url":"","price_date":"2026-12-24","brand":""}
 ]
